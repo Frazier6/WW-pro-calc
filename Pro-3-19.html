@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
     
     
-    <title>WW Operator Pro-Calc v11.82</title>
+    <title>WW Operator Pro-Calc v11.83</title>
     <style>
         /* ═══════════════════════════════════════════════════════════════════
            THEME SYSTEM v10.10.11 — rebuilt from scratch using CSS variables
@@ -7250,7 +7250,7 @@ body.light-theme .card-header h2 .cnh-s { color: #64748b; }
             <button onclick="openDailyLog()" title="Daily Operator Log" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(16,185,129,0.15);color:#34d399;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;">📋 Daily Log</button>
             <button id="headerInstallBtn" onclick="installApp()" title="Install App" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(59,130,246,0.15);color:#60a5fa;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;display:none;">📲 Install</button>
             <button id="verChip" class="ver-chip" onclick="checkForUpdates()" title="Tap to check for updates">
-                <span class="vc-dot"></span><span id="verChipLabel">v11.82</span>
+                <span class="vc-dot"></span><span id="verChipLabel">v11.83</span>
             </button>
             <button id="offlineChip" class="ver-chip" onclick="offlineChipInfo()" title="Connection status" style="border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.12);color:#86efac;">
                 <span id="offlineChipDot" style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span><span id="offlineChipLabel">Online</span>
@@ -10193,6 +10193,16 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
                 <details class="c8r-grp" open><summary><b id="c8r_tgtT">Target</b><span id="c8r_sumT"></span></summary><div class="c8r-in">
                 <div class="c8r-g2" id="c8r_tW"><div><label>Target SRT days</label><input type="number" inputmode="decimal" id="was_srt" oninput="calcWAS()" placeholder="20"></div><div></div></div>
                 <div id="c8r_tS" style="display:none"><div class="c8r-pills" id="c8r_aim"></div><div class="c8r-g2" id="c8r_setbox"><div><label>SRT days</label><input type="number" inputmode="decimal" id="c8r_aimset" placeholder="20"></div><div></div></div></div>
+                <div class="c8w" id="c8w_box">
+                <button type="button" class="c8w-tog" id="c8w_tog" onclick="c8wToggle()"><span>❄ Cold-weather target</span><b id="c8w_state">OFF</b></button>
+                <div class="c8w-sum" id="c8w_sum"></div>
+                <div id="c8w_body" style="display:none">
+                <div class="c8r-pills" id="c8w_src" style="margin:8px 0 6px"></div>
+                <div class="c8r-g2"><div><label>Basin water °C</label><input type="number" inputmode="decimal" step="0.1" id="c8w_t" placeholder="18.0"></div><div><label>Target set at °C</label><input type="number" inputmode="decimal" step="0.5" id="c8w_ref" placeholder="20"></div></div>
+                <div class="c8r-hint">“Target set at” = the water temp your SRT target works at. 20 °C is the textbook point (same as #5). If your target came from summer running, put summer’s basin temp.</div>
+                <div id="c8w_out"></div>
+                </div>
+                </div>
                 <div class="c8r-g2" id="c8r_tM" style="display:none"><div><label>Target MLSS mg/L</label><input type="number" inputmode="decimal" id="was_mlss_target" oninput="calcWAS()" placeholder="2800"></div><div><label>Reach by day</label><input type="number" inputmode="decimal" id="was_mlss_days" oninput="calcWAS()" placeholder="7"></div></div>
                 <div class="c8r-pills" style="margin-top:8px" id="c8r_proc"></div>
                 </div></details>
@@ -23889,7 +23899,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     </div><!-- /calcs-layout -->
     <div class="version">
         <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px;">Built by <b>Armand Frazier Sr.</b> | Houston, TX</div>
-        WW Pro-Calc v11.82 – <span id="footerCalcCount">128</span> Calculators + 69 Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
+        WW Pro-Calc v11.83 – <span id="footerCalcCount">128</span> Calculators + 69 Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
     </div>
 </div>
 
@@ -24805,6 +24815,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // The modal renders fresh from this array every time it opens — no stale HTML.
 
     var WN_ENTRIES = [
+        {
+            ver: 'v11.83',
+            badge: 'v11.83', badgeBg: 'linear-gradient(135deg,#0369a1,#38bdf8)', badgeColor: '#fff',
+            title: '#8 WAS — ❄ Cold-weather target',
+            desc: '• New ❄ Cold-weather target switch in #8’s Target group. On: your SRT target is raised for cold water — target × 1.072^(set-at °C − water °C), θ = 1.072 for nitrifiers (Metcalf & Eddy), the same correction #5 uses. Example: 20 d at 20 °C → 21.4 d at 19 °C → 28.7 d at 14.8 °C.\n• Water temp from your Daily Log: This week (7-day average of basin temp), Coldest week (lowest 7-day mean in the last year of your logs — plan ahead for winter), or type it. “Target set at °C” = the water temp your target works at (20 °C textbook; put your summer basin temp if your target came from summer).\n• The big GPD, the 15%/day step plan, Checks (new ❄ tile), How it’s worked out, ELI5 and the Daily Log line all use the cold-adjusted target. Off = #8 works exactly as before.\n• Notes when the water is cooling or warming week to week, and an amber warning if the cold target goes past your band top (watch DO and the blanket).\n• ❄ Season ladder: water temp (°C and °F) → SRT → WAS GPD → change vs now, with your current and coldest-week temps marked, plus 📋 Copy ladder for the whiteboard.\n• App conventions (not regulations): raises only, never lowers your target in warm water; 7-day average needs 3+ readings; Coldest week needs a month+ of temps. TCEQ sizes winter SRT from the coldest 7-day mean basin temperature (30 TAC §217.154(b), cited in #5).',
+            action: function() { closeWhatsNew(); if (typeof calcIndexJump === 'function') calcIndexJump(8); setTimeout(function () { var b = document.getElementById('c8w_box'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 600); }
+        },
         {
             ver: 'v11.82',
             badge: 'v11.82', badgeBg: 'linear-gradient(135deg,#f59e0b,#fbbf24)', badgeColor: '#0b1220',
@@ -37901,6 +37918,8 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             if (DIR === 'was' || DIR === 'srt') {
                 var ts = DIR === 'was' ? (ov.srt != null ? ov.srt : n('was_srt')) : (AIM === 'mid' ? (o.b[0] + o.b[1]) / 2 : AIM === 'edge' ? (o.srtNow < o.b[0] ? o.b[0] : o.srtNow > o.b[1] ? o.b[1] : o.srtNow) : n('c8r_aimset'));
                 o.ts = ts > 0 ? ts : null; if (!o.ts) { o.miss.push(DIR === 'was' ? 'target SRT' : 'the SRT to aim for'); return o; }
+                // v11.83 — ❄ cold-weather target (c8w-): raise the SRT target for cold water; What-if slider values are used as-is
+                o.ts0 = o.ts; o.cw = null; if (ov.srt == null && typeof c8wAdj === 'function') { var cw = c8wAdj(o.ts); if (cw) { o.cw = cw; o.ts = cw.ts; } }
                 o.tL = Math.max(0, o.inv / o.ts - o.effL); o.tG = o.tL / o.lpg;
                 var ratio = o.tG / o.nowG; o.fast = (ratio > 0 && Math.abs(ratio - 1) > 1e-6) ? Math.ceil(Math.abs(Math.log(ratio)) / Math.log(1 + o.cap) - 1e-9) : 1;
                 var spv = ov.sp != null ? ov.sp : parseFloat(SP); o.spAsk = spv > 0 ? Math.min(60, Math.round(spv)) : null; o.sp = (o.spAsk && ratio > 0) ? Math.max(o.spAsk, o.fast) : null; o.spShort = !!(o.spAsk && o.spAsk < o.fast);
@@ -37961,7 +37980,9 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             oneLine('c8r_split', '⚖', { keep: 'Plan splits by <b>Keep my balance</b> · every ON changes by the same %', gal: 'Plan splits by <b>Even gallons</b> · slower pump runs longer', time: 'Plan splits by <b>Same time</b> · faster pump sends more' }[SPLIT], [['keep', 'Keep my balance', 'your uneven times stay uneven'], ['gal', 'Even gallons', 'same gallons each pump'], ['time', 'Same time', 'same minutes each pump']], SPLIT, 'split', '');
             $('c8r_uhint').innerHTML = WSRC === 'timer' ? (o.onG > 0 ? 'Today’s WAS = Σ ON × ' + o.cy + ' cycles × GPM = <b>' + F(o.onG) + ' GPD</b>.' : '<span style="color:#fbbf24">Enter every pump’s ON time to use timers.</span>') : 'Typed GPD; pump times are worked back from it.';
             $('c8r_sumP').textContent = (o.vol > 0 ? F(o.vol, 2) + ' MG · ' : '') + (o.m > 0 ? F(o.m) + (Math.abs(o.m - o.mt) > 0.5 ? ' avg' : '') + ' · ' : '') + (o.wc > 0 ? 'WAS ' + F(o.wc) : '');
-            $('c8r_sumT').textContent = DIR === 'was' ? ((n('was_srt') || '—') + ' d · ' + o.b[2] + ' ' + o.b[0] + '–' + o.b[1]) : DIR === 'srt' ? ({ mid: 'middle', edge: 'nearest edge', set: (n('c8r_aimset') || '—') + ' d' }[AIM] + ' · ' + o.b[2]) : (F(n('was_mlss_target')) + ' by day ' + (n('was_mlss_days') || 7));
+            var cwS = o.cw && !o.cw.warm ? ' → ❄ ' + F(o.cw.ts, 1) + ' d' : '';
+            $('c8r_sumT').textContent = DIR === 'was' ? ((n('was_srt') || '—') + ' d' + cwS + ' · ' + o.b[2] + ' ' + o.b[0] + '–' + o.b[1]) : DIR === 'srt' ? ({ mid: 'middle', edge: 'nearest edge', set: (n('c8r_aimset') || '—') + ' d' }[AIM] + cwS + ' · ' + o.b[2]) : (F(n('was_mlss_target')) + ' by day ' + (n('was_mlss_days') || 7));
+            try { if (typeof c8wRender === 'function') c8wRender(o, DIR); } catch (e) {}
             $('c8r_sumW').textContent = o.effL > 0 ? F(o.effL) + ' lb/day counted' : 'not entered';
             $('c8r_sumU').textContent = o.np + ' × ' + o.cy + (o.onG > 0 ? ' · ' + F(o.onG) + ' GPD now' : '');
             var pmx = $('c8r_pmath'); if (pmx && typeof pmathHTML === 'function') pmx.innerHTML = pmathHTML({ gpm: o.gpm, on: o.on, cy: o.cy, target: (o.ok && o.tG > 0) ? o.tG : o.onG, tlabel: (o.ok && o.tG > 0) ? (DIR === 'mlss' ? 'the Plan rate' : 'the target') : 'today’s rate', wc: o.wc, split: SPLIT, runm: o.RUNM });
@@ -37979,10 +38000,10 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         function hero(o) {
             var tg = o.tG, ch = (tg - o.nowG) / o.nowG * 100, c, big, lbl, s, z;
             if (DIR === 'srt') { z = zone(o.srtNow, o.b); c = z[1]; lbl = 'YOUR REAL SRT'; big = F(o.srtNow, 1) + '<span class="u">days</span>'; s = '<b style="color:' + c + '">' + z[0] + '</b> for ' + o.b[2] + ' (' + o.b[0] + '–' + o.b[1] + '). ' + F(o.nowG) + ' GPD wastes ' + F(o.wasL) + ' lb' + (o.effL ? ', plus ' + F(o.effL) + ' lb over the weir' : '') + ', out of ' + F(o.inv) + ' lb in the tanks.'; }
-            else if (DIR === 'was') { z = zone(o.ts, o.b); c = z[1]; lbl = 'WASTE THIS MUCH FOR ' + F(o.ts, 1) + ' DAYS'; big = F(tg) + '<span class="u">GPD</span>'; s = F(o.inv) + ' lb ÷ ' + F(o.ts, 1) + ' d = ' + F(o.inv / o.ts) + ' lb/day out' + (o.effL ? ', minus ' + F(o.effL) + ' over the weir' : '') + ' = ' + F(o.tL) + ' lb at ' + F(o.wc) + ' mg/L. Target is <b style="color:' + c + '">' + z[0] + '</b>.'; }
+            else if (DIR === 'was') { z = zone(o.ts, o.b); c = z[1]; lbl = 'WASTE THIS MUCH FOR ' + F(o.ts, 1) + ' DAYS' + (o.cw && !o.cw.warm ? ' · ❄ COLD WATER' : ''); big = F(tg) + '<span class="u">GPD</span>'; s = (o.cw && !o.cw.warm ? '❄ ' + F(o.cw.ts0, 1) + ' d × ' + o.cw.f.toFixed(2) + ' for ' + F(o.cw.t, 1) + ' °C water = <b>' + F(o.ts, 1) + ' d</b>. ' : '') + F(o.inv) + ' lb ÷ ' + F(o.ts, 1) + ' d = ' + F(o.inv / o.ts) + ' lb/day out' + (o.effL ? ', minus ' + F(o.effL) + ' over the weir' : '') + ' = ' + F(o.tL) + ' lb at ' + F(o.wc) + ' mg/L. Target is <b style="color:' + c + '">' + z[0] + '</b>.'; }
             else { c = o.feasible ? '#4ade80' : '#fbbf24'; lbl = 'PLAN WAS · LAND ' + F(o.tm) + ' BY DAY ' + o.nd; big = F(tg) + '<span class="u">GPD</span>'; s = 'Then hold at <b>' + F(o.holdG) + ' GPD</b> (what the plant makes minus the weir). ' + (o.feasible ? '' : 'Day ' + o.ndAsked + ' is too soon at 15%/day; showing day ' + o.nd + '.'); }
             var steps = o.rows.filter(function (r, i) { return Math.abs(r.w - (i ? o.rows[i - 1].w : o.nowG)) >= 0.5; }).length;
-            var t3 = DIR === 'mlss' ? ['SRT AT HOLD', F(o.ts, 1), 'days'] : DIR === 'srt' ? ['TO GET TO ' + F(o.ts, 1) + ' D', F(o.tG), 'GPD'] : ['SRT NOW', o.srtNow ? F(o.srtNow, 1) : '—', 'days'];
+            var t3 = DIR === 'mlss' ? ['SRT AT HOLD', F(o.ts, 1), 'days'] : DIR === 'srt' ? [(o.cw && !o.cw.warm ? '❄ ' : '') + 'TO GET TO ' + F(o.ts, 1) + ' D', F(o.tG), 'GPD'] : ['SRT NOW', o.srtNow ? F(o.srtNow, 1) : '—', 'days'];
             return '<div class="pn"><div class="hero" style="border-color:' + c + '66;background:' + c + '12"><div class="lbl">' + lbl + '</div><div class="big" style="color:' + c + '">' + big + '</div><div class="s">' + s + '</div></div>' +
                 '<div class="tiles"><div class="tile"><div class="l">NOW</div><div class="v">' + F(o.nowG) + '</div><div class="c">GPD ' + (WSRC === 'timer' ? 'from timers' : 'typed') + '</div></div>' +
                 '<div class="tile"><div class="l">' + (DIR === 'mlss' ? 'PEAK CHANGE' : 'CHANGE') + '</div><div class="v" style="color:' + (Math.abs(ch) > 15 ? '#fbbf24' : '#4ade80') + '">' + sg(ch, 0) + '%</div><div class="c">' + (steps > 1 ? 'over ' + steps + ' days' : steps === 1 ? 'in one step' : 'no change') + '</div></div>' +
@@ -38016,6 +38037,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             var T2 = [], b = o.b, z;
             if (DIR !== 'mlss') { z = zone(o.ts, b); T2.push(['SRT', z[1], (o.srtNow ? F(o.srtNow, 1) + ' → ' : '') + F(o.ts, 1) + ' d · ' + z[0] + ' for ' + b[2] + '.']); }
             else { z = zone(o.ts, b); T2.push(['SRT AT HOLD', z[1], F(o.ts, 1) + ' d at ' + F(o.tm) + ' mg/L · ' + z[0] + '.']); }
+            if (o.cw) T2.push(['❄ COLD WEATHER', o.cw.warm ? '#64748b' : '#7dd3fc', o.cw.warm ? 'On. Water ' + F(o.cw.t, 1) + ' °C is warmer than ' + F(o.cw.ref, 1) + ' °C, so the target stays ' + F(o.cw.ts0, 1) + ' d.' : F(o.cw.ts0, 1) + ' d at ' + F(o.cw.ref, 1) + ' °C → ' + F(o.ts, 1) + ' d at ' + F(o.cw.t, 1) + ' °C (×' + o.cw.f.toFixed(2) + '). Waste less so slow cold-water nitrifiers stay in.']);
             T2.push(['STEP SIZE', o.maxStep <= 15.5 ? '#4ade80' : '#fbbf24', 'Biggest day-to-day change ' + F(o.maxStep, 1) + '%' + (DIR !== 'mlss' ? ', ' + o.rows.length + ' day' + (o.rows.length > 1 ? 's' : '') : '') + '. Limit 15%.']);
             var mx = 0; o.rows.forEach(function (r) { onFor(o, r.w).forEach(function (m) { mx = Math.max(mx, m); }); });
             T2.push(['PUMP FIT', mx > o.slot ? '#f87171' : '#4ade80', 'Longest ON ' + m2(mx) + ' of ' + m2(o.slot) + ' min ' + (o.RUNM === 'turns' ? 'turn' : 'cycle') + (mx > o.slot ? '. Add cycles or a pump.' : '.')]);
@@ -38052,6 +38074,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         }
         function how(o) {
             var s = 'Inventory = ' + F(o.vol, 2) + ' MG × ' + F(o.m) + ' mg/L × 8.34 = <b>' + F(o.inv) + ' lb</b>.<br>Today out = WAS ' + F(o.nowG) + ' GPD × ' + F(o.wc) + ' × 8.34 ÷ 1,000,000 = ' + F(o.wasL) + ' lb' + (o.effL ? ' + weir ' + F(o.eq, 3) + ' MGD × ' + F(o.et) + ' × 8.34 = ' + F(o.effL) + ' lb' : '') + '.<br>SRT now = ' + F(o.inv) + ' ÷ ' + F(o.out) + ' = <b>' + F(o.srtNow, 1) + ' d</b>.<br>';
+            if (o.cw && !o.cw.warm) s += 'Cold-weather target = ' + F(o.cw.ts0, 1) + ' × 1.072^(' + F(o.cw.ref, 1) + ' − ' + F(o.cw.t, 1) + ') = ' + F(o.cw.ts0, 1) + ' × ' + o.cw.f.toFixed(3) + ' = <b>' + F(o.ts, 1) + ' d</b> (θ = 1.072 for nitrifiers, Metcalf &amp; Eddy — same as #5).<br>';
             if (DIR !== 'mlss') s += 'For ' + F(o.ts, 1) + ' d: ' + F(o.inv) + ' ÷ ' + F(o.ts, 1) + ' = ' + F(o.inv / o.ts) + ' lb/day out' + (o.effL ? ' − ' + F(o.effL) + ' weir' : '') + ' = ' + F(o.tL) + ' lb ÷ (' + F(o.wc) + ' × 8.34 ÷ 1,000,000) = <b>' + F(o.tG) + ' GPD</b>.<br>Same formula as before: WAS = Vol × MLSS ÷ (SRT × WAS conc), with the weir taken off.';
             else s += 'Plant makes about ' + F(o.made) + ' lb/day (today’s out' + (o.trendN >= 3 ? ' ' + sg(o.dInv) + ' lb from the MLSS trend, last ' + o.trendN + ' days' : ', MLSS assumed steady: no history yet') + '). Need ' + sg(o.gap) + ' lb to reach ' + F(o.tm) + '. Plan rate picked so MLSS lands on day ' + o.nd + ' with the 15%/day limit: <b>' + F(o.tG) + ' GPD</b>. Hold = made − weir = ' + F(o.holdL) + ' lb = <b>' + F(o.holdG) + ' GPD</b>. Same engine as #10.';
             return s + '<br>Pump ON = day GPD × (pump’s share) ÷ (' + o.cy + ' cycles × GPM).';
@@ -38067,6 +38090,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             if (DIR === 'was') h += '<p>To keep students <b>' + F(o.ts, 1) + ' days</b>, ' + F(o.inv / o.ts) + ' lb must leave each day. ' + (o.effL ? F(o.effL) + ' lb already leave by the window, so the door handles ' : 'The door handles ') + '<b>' + F(o.tL) + ' lb</b>. At ' + F(o.wc) + ' mg/L that’s <b>' + F(tg) + ' gallons</b>.</p>';
             else if (DIR === 'srt') h += '<p>Your door lets out <b>' + F(o.wasL) + ' lb</b> a day' + (o.effL ? ' and the window ' + F(o.effL) : '') + '. With ' + F(o.inv) + ' lb in school, a student stays about <b>' + F(o.srtNow, 1) + ' days</b>: ' + z0 + ' for ' + o.b[2] + '. To make it ' + F(o.ts, 1) + ' days, open the door to ' + F(tg) + ' GPD.</p>';
             else h += '<p>You want a <b>' + (o.gap < 0 ? 'smaller' : 'bigger') + ' school</b>: ' + F(o.m) + ' → ' + F(o.tm) + ' mg/L. The plant adds about ' + F(o.made) + ' lb of new students a day. Let out <b>' + (o.gap < 0 ? 'more' : 'fewer') + '</b> than that until the school is the right size (' + F(tg) + ' GPD), then let out exactly what comes in: <b>' + F(o.holdG) + ' GPD</b>.</p>';
+            if (o.cw && !o.cw.warm) h += '<p>❄ <b>Cold water makes slow learners.</b> At ' + F(o.cw.t, 1) + ' °C the nitrifier students learn slower, so they need to stay longer. Your ' + F(o.cw.ts0, 1) + ' days becomes <b>' + F(o.ts, 1) + ' days</b>. Staying longer means letting fewer out the door: waste less. When the water warms back up, the target slides back to ' + F(o.cw.ts0, 1) + '.</p>';
             h += '<div class="row3"><div class="c"><b>🚪 Door too wide</b>SRT under ' + o.b[0] + ' d. Students leave before they learn; nitrifiers wash out.</div><div class="c"><b>😊 Just right</b>' + o.b[0] + '–' + o.b[1] + ' d for ' + o.b[2] + '.</div><div class="c"><b>🔒 Door too narrow</b>Over ' + o.b[1] + ' d. Old sludge: pin floc, more air.</div></div>' +
                 '<p><b>Don’t swing the door all at once.</b> The bugs get upset by big changes. Open or close it no more than 15% a day: that’s the day-by-day table. Want it gentler? Spread it over more days and each step gets smaller. Each row has the ON and OFF times that go on the whiteboard.</p>' +
                 '<ol class="steps"><li>Check today’s MLSS (or the 5-day average) and your pump timers.</li><li>Read the big number.</li><li>Set Day 1 on the timers. Write the board.</li><li>Tomorrow, step to the next row. Hold when you get there.</li></ol></details>';
@@ -38079,7 +38103,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             var o = calc(); LAST = o; inputs(o);
             if (!o.ok) { $('c8r_out').innerHTML = PX('<div class="pn"><div class="hint" style="margin:0;font-size:.74rem;color:#94a3b8">To start, enter: <b>' + o.miss.join(', ') + '</b>.</div></div>'); $('c8r_logval').textContent = ''; save(); return; }
             $('c8r_out').innerHTML = PX(hero(o) + band(o) + plan(o) + checks(o) + eli5(o));
-            $('c8r_logval').textContent = DIR === 'srt' ? 'SRT ' + F(o.srtNow, 1) + ' d at ' + F(o.nowG) + ' GPD' + (Math.abs(o.tG - o.nowG) >= 0.5 ? '; to ' + F(o.ts, 1) + ' d: ' + F(o.tG) + ' GPD' : '') : DIR === 'was' ? F(o.tG) + ' GPD for ' + F(o.ts, 1) + ' d SRT (now ' + F(o.nowG) + ' GPD, Day 1 ' + F(o.rows[0].w) + ')' : 'MLSS ' + F(o.m) + ' → ' + F(o.tm) + ' by day ' + o.nd + ': plan ' + F(o.tG) + ' GPD, then hold ' + F(o.holdG) + ' GPD';
+            $('c8r_logval').textContent = DIR === 'srt' ? 'SRT ' + F(o.srtNow, 1) + ' d at ' + F(o.nowG) + ' GPD' + (Math.abs(o.tG - o.nowG) >= 0.5 ? '; to ' + F(o.ts, 1) + ' d: ' + F(o.tG) + ' GPD' : '') : DIR === 'was' ? F(o.tG) + ' GPD for ' + F(o.ts, 1) + ' d SRT' + (o.cw && !o.cw.warm ? ' (❄ ' + F(o.cw.ts0, 1) + ' d cold-adjusted for ' + F(o.cw.t, 1) + ' °C)' : '') + ' (now ' + F(o.nowG) + ' GPD, Day 1 ' + F(o.rows[0].w) + ')' : 'MLSS ' + F(o.m) + ' → ' + F(o.tm) + ' by day ' + o.nd + ': plan ' + F(o.tG) + ' GPD, then hold ' + F(o.holdG) + ' GPD';
             save();
         }
         function goDir(v) {
@@ -38161,6 +38185,121 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 350); }); else setTimeout(boot, 350);
     })();
     // ===== end v11.49 #8 =====
+
+    // ===== v11.83 — #8 ❄ Cold-weather target (c8w-) =====
+    // Cold target = your SRT target × 1.072^(set-at °C − water °C). θ = 1.072 for nitrifiers (Metcalf & Eddy), the same correction #5 and
+    // #8's Temperature Correction tool use. App conventions: it only raises (warm water never lowers your target); water temp = 7-day average
+    // of Daily Log basin temp when there are 3+ readings that week, else the newest reading. "Coldest week" = lowest 7-day mean in your last
+    // 365 days of logs — the same idea TCEQ uses for winter design temperature (30 TAC §217.154(b), cited in #5's Design Criteria).
+    (function () {
+        var KEY = 'c8w_state_v1', TH = 1.072, LADTXT = '';
+        var S = (function () { try { var x = JSON.parse(localStorage.getItem(KEY) || 'null'); if (x && typeof x === 'object') return x; } catch (e) {} return {}; })();
+        S.src = /^(avg|cold|typed)$/.test(S.src) ? S.src : 'avg';
+        function $(i) { return document.getElementById(i); }
+        function F(v, d) { return (+v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+        function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+        function dkey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+        function ageOf(ds) { var t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(ds + 'T00:00:00'); return isFinite(x) ? Math.round((t - x) / 864e5) : null; }
+        function md(ds) { var m = /^\d{4}-(\d{2})-(\d{2})/.exec(ds || ''); return m ? (+m[1]) + '/' + (+m[2]) : ds; }
+        function readings() {
+            var by = {}, L = [];
+            try { L = JSON.parse(localStorage.getItem('ww_daily_logs_v1') || '[]'); if (!Array.isArray(L)) L = []; } catch (e) { L = []; }
+            try { var d = JSON.parse(localStorage.getItem('ww_daily_draft') || 'null'); if (d && d.fields) L = L.concat([d]); } catch (e) {}
+            L.forEach(function (l) {
+                if (!l || !l.fields) return; var t = parseFloat(l.fields.dl_temp); if (!(t > 0 && t < 45)) return;
+                var ds = String(l.date || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) { if (l.ts) ds = dkey(new Date(l.ts)); else return; }
+                var ts = +l.ts || 0; if (!by[ds] || ts >= by[ds].ts) by[ds] = { t: t, ts: ts };
+            });
+            return Object.keys(by).sort().map(function (k) { return { d: k, a: ageOf(k), t: by[k].t }; }).filter(function (r) { return r.a != null && r.a >= 0; });
+        }
+        function mean(a) { return Math.round(a.reduce(function (s, x) { return s + x.t; }, 0) / a.length * 10) / 10; }
+        function temps() {
+            var R = readings(), w = R.filter(function (r) { return r.a <= 6; }), p = R.filter(function (r) { return r.a >= 7 && r.a <= 13; }), out = { n: w.length };
+            if (w.length >= 3) { out.avg = mean(w); out.avgTxt = '7-day average of ' + w.length + ' Daily Log readings'; }
+            else if (R.length) { var last = R[R.length - 1]; out.avg = last.t; out.avgTxt = 'newest Daily Log reading, ' + (last.a === 0 ? 'today' : last.a === 1 ? 'yesterday' : last.a + ' days ago') + ' (under 3 readings this week)'; }
+            if (w.length >= 2 && p.length >= 2) out.wk = mean(w) - mean(p);
+            var cold = null, yr = R.filter(function (r) { return r.a <= 365; });
+            out.span = yr.length ? yr[0].a - yr[yr.length - 1].a : 0;
+            if (out.span >= 30) R.forEach(function (r) { if (r.a > 365) return; var win = R.filter(function (x) { return x.a >= r.a && x.a <= r.a + 6; }); if (win.length >= 3) { var m = mean(win); if (!cold || m < cold.t) cold = { t: m, d: r.d }; } });
+            out.cold = cold; return out;
+        }
+        function cur(T) { if (S.src === 'typed') { var v = parseFloat(S.t); return isFinite(v) && v > 0 && v < 45 ? Math.round(v * 10) / 10 : null; } if (S.src === 'cold') return T.cold ? T.cold.t : null; return T.avg != null ? T.avg : null; }
+        function refT() { var v = parseFloat(S.ref); return isFinite(v) && v > 0 && v < 40 ? v : 20; }
+        function fac(t, ref) { return Math.max(1, Math.pow(TH, ref - t)); }
+        function cF(t) { return F(t * 9 / 5 + 32); }
+        window.c8wAdj = function (ts) {
+            if (!S.on || !(ts > 0)) return null;
+            var t = cur(temps()), ref = refT(); if (t == null) return null;
+            var raw = Math.pow(TH, ref - t), f = Math.max(1, raw);
+            return { ts: ts * f, ts0: ts, f: f, t: t, ref: ref, warm: raw <= 1 };
+        };
+        window.c8wRender = function (o, DIR) {
+            var box = $('c8w_box'); if (!box) return;
+            box.style.display = DIR === 'mlss' ? 'none' : ''; if (DIR === 'mlss') return;
+            var T = temps(), ref = refT(), t = cur(T), base = o.ts0 || (DIR === 'was' ? parseFloat(($('was_srt') || {}).value) : null);
+            if (!(base > 0)) base = null;
+            $('c8w_state').textContent = S.on ? 'ON' : 'OFF'; $('c8w_tog').classList.toggle('c8w-on', !!S.on); $('c8w_body').style.display = S.on ? '' : 'none';
+            var ti = $('c8w_t'), ri = $('c8w_ref');
+            if (document.activeElement !== ri && ri.value === '' && S.ref) ri.value = S.ref;
+            if (S.src !== 'typed') { if (document.activeElement !== ti) ti.value = t != null ? (Math.round(t * 10) / 10) : ''; ti.classList.add('c8w-auto'); } else ti.classList.remove('c8w-auto');
+            var sum;
+            if (!S.on) sum = (base && t != null && t < ref) ? 'Basin ' + F(t, 1) + ' °C. Turn on to raise ' + F(base, 1) + ' d → <b>' + F(base * fac(t, ref), 1) + ' d</b> for cold water.' : 'Off: your target is used as typed.';
+            else if (t == null) sum = 'On, but it needs a basin water temp.';
+            else if (!base) sum = 'On. Enter a target SRT above.';
+            else sum = (t >= ref) ? 'On. ' + F(t, 1) + ' °C is warm: target stays ' + F(base, 1) + ' d.' : 'On: ' + F(base, 1) + ' d → <b>' + F(base * fac(t, ref), 1) + ' d</b> for ' + F(t, 1) + ' °C water.';
+            $('c8w_sum').innerHTML = sum;
+            if (!S.on) { $('c8w_out').innerHTML = ''; return; }
+            $('c8w_src').innerHTML = '<span class="c8r-wl">Water temp:</span>' + [['avg', 'This week' + (T.avg != null ? ' ' + F(T.avg, 1) + '°' : '')], ['cold', 'Coldest week' + (T.cold ? ' ' + F(T.cold.t, 1) + '°' : '')], ['typed', 'Type it']].map(function (x) { return '<button type="button" class="c8r-pill' + (S.src === x[0] ? ' c8r-on' : '') + '" onclick="c8wSrc(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
+            var h = '';
+            if (t == null) {
+                h = '<div class="c8w-note c8w-up">' + (S.src === 'cold' ? 'No coldest week yet: it needs a month or more of basin temps in your Daily Log (3+ in a week). You have ' + (T.span > 0 ? T.span + ' days' : 'none') + ' so far.' : S.src === 'typed' ? 'Type the basin water temp.' : 'No basin temp in your Daily Log yet. Type one, or log it (Daily Log → Temperature).') + '</div>';
+                $('c8w_out').innerHTML = h; return;
+            }
+            var srcTxt = S.src === 'avg' ? T.avgTxt : S.src === 'cold' ? 'coldest 7 days in your logs (week ending ' + md(T.cold.d) + ') — plan ahead for it' : 'typed';
+            if (base) {
+                var f = fac(t, ref), adj = base * f;
+                h += '<div class="c8w-res"><div class="c8w-l">' + (t < ref ? 'COLD-WEATHER SRT TARGET' : 'WARM WATER: TARGET UNCHANGED') + '</div><div class="c8w-big">' + F(adj, 1) + '<small>days</small></div>' +
+                    '<div class="c8w-x">' + (t < ref ? F(base, 1) + ' d × ' + f.toFixed(2) + ' because the water is ' + F(t, 1) + ' °C (' + cF(t) + ' °F), ' + F(ref - t, 1) + ' °C colder than ' + F(ref, 1) + ' °C.' : 'Water ' + F(t, 1) + ' °C (' + cF(t) + ' °F) is at or above ' + F(ref, 1) + ' °C. This only raises your target; it never lowers it.') + '<br><span style="color:#64748b">Water temp: ' + srcTxt + '.</span></div></div>';
+                if (T.wk != null && T.wk <= -0.5) h += '<div class="c8w-note c8w-dn">📉 Water is ' + F(-T.wk, 1) + ' °C colder than the week before. Winter is coming: the target will keep climbing. The ladder shows where it’s headed — start stepping early, since a new SRT takes about one SRT to settle in.</div>';
+                else if (T.wk != null && T.wk >= 0.5) h += '<div class="c8w-note c8w-dn">📈 Water is ' + F(T.wk, 1) + ' °C warmer than the week before. The target will ease back toward ' + F(base, 1) + ' d.</div>';
+                if (adj > o.b[1]) h += '<div class="c8w-note c8w-up">⚠ ' + F(adj, 1) + ' d is past the top of the ' + o.b[2] + ' band (' + o.b[0] + '–' + o.b[1] + ' d, #5). Wasting less makes MLSS climb: watch aeration DO and the clarifier blanket (#9). Your call whether to hold at ' + o.b[1] + ' d or go longer.</div>';
+                // season ladder
+                var lst = [], add = function (x, tag) { x = Math.round(x * 10) / 10; for (var i = 0; i < lst.length; i++) if (Math.abs(lst[i].t - x) < 0.05) { if (tag) lst[i].tag = lst[i].tag ? lst[i].tag + ' · ' + tag : tag; return; } lst.push({ t: x, tag: tag || '' }); };
+                for (var k = 0; k <= 5; k++) add(ref - 2 * k, k === 0 ? 'set at' : '');
+                add(t, 'now'); if (T.cold && S.src !== 'cold') add(T.cold.t, 'coldest wk');
+                lst.sort(function (a, b) { return b.t - a.t; });
+                var canG = o.inv > 0 && o.lpg > 0, rows = '', txt = ['❄ WAS season ladder (' + F(base, 1) + ' d at ' + F(ref, 1) + ' °C, θ 1.072)'];
+                lst.forEach(function (r) {
+                    var srt = base * fac(r.t, ref), g = canG ? Math.max(0, o.inv / srt - (o.effL || 0)) / o.lpg : null, vs = (g != null && o.nowG > 0) ? (g - o.nowG) / o.nowG * 100 : null, isNow = /now/.test(r.tag);
+                    rows += '<tr class="' + (isNow ? 'c8w-now' : r.t >= ref ? 'c8w-base' : '') + '"><td>' + F(r.t, 1) + ' °C <small>' + cF(r.t) + '°F</small>' + (r.tag ? '<span class="c8w-tag">' + r.tag + '</span>' : '') + '</td><td class="' + (srt > o.b[1] ? 'c8w-ob' : '') + '">' + F(srt, 1) + ' d</td><td>' + (g != null ? F(g) : '—') + '</td><td>' + (vs != null ? (vs >= 0 ? '+' : '−') + F(Math.abs(vs)) + '%' : '—') + '</td></tr>';
+                    txt.push(F(r.t, 1) + ' °C (' + cF(r.t) + ' °F): SRT ' + F(srt, 1) + ' d' + (g != null ? ' · WAS ' + F(g) + ' GPD' : '') + (r.tag ? ' [' + r.tag + ']' : ''));
+                });
+                LADTXT = txt.join('\n');
+                h += '<div class="c8w-h">❄ Season ladder<span>at today’s MLSS ' + (o.m > 0 ? F(o.m) : '—') + (o.effL ? ' · weir counted' : '') + '</span></div>' +
+                    '<table class="c8w-lad"><tr><th>Water</th><th>SRT</th><th>WAS GPD</th><th>vs now</th></tr>' + rows + '</table>' +
+                    '<div class="c8r-hint">Find your water temp, read across: that’s the sludge age to hold and about how much to waste. Amber SRT = past the band top. GPD moves with MLSS, so re-check the main answer each day. The plan below still steps no more than 15% a day.</div>' +
+                    '<button type="button" class="c8w-cp" onclick="c8wCopy(this)">📋 Copy ladder for the whiteboard</button>';
+            }
+            h += '<div class="c8r-hint">Math: target × 1.072^(set-at °C − water °C), θ = 1.072 for nitrifiers (Metcalf &amp; Eddy), same as #5. Raises only, and the 7-day average are app conventions. TCEQ sizes winter SRT from the coldest 7-day mean basin temperature (30 TAC §217.154(b), see #5); “Coldest week” uses the same idea with your own logs (needs a month or more of temps).</div>';
+            $('c8w_out').innerHTML = h;
+        };
+        function rerun() { if (typeof c8rRun === 'function') c8rRun(); }
+        window.c8wToggle = function () { S.on = !S.on; save(); rerun(); };
+        window.c8wSrc = function (k) { S.src = k; if (k === 'typed' && !S.t) { var e = $('c8w_t'); if (e && e.value) S.t = e.value; } save(); rerun(); if (k === 'typed') { var i = $('c8w_t'); if (i) i.focus(); } };
+        window.c8wCopy = function (b) {
+            var t = LADTXT, ok = function () { if (b) b.textContent = '✓ Copied'; if (typeof showToast === 'function') showToast('✓ Ladder copied'); };
+            try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, function () { if (typeof showToast === 'function') showToast(t); }); return; } } catch (e) {}
+            if (typeof showToast === 'function') showToast(t);
+        };
+        function boot() {
+            var ti = $('c8w_t'), ri = $('c8w_ref'); if (!ti) return;
+            if (S.ref) ri.value = S.ref; if (S.src === 'typed' && S.t) ti.value = S.t;
+            ti.addEventListener('input', function () { S.src = 'typed'; S.t = ti.value; save(); rerun(); });
+            ri.addEventListener('input', function () { S.ref = ri.value; save(); rerun(); });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+    })();
+    // ===== end v11.83 #8 ❄ =====
     function calcWAS() {
         // v10.10.19 — Read raw volume, apply basin-split, render validation warning
         var volRaw = parseFloat((document.getElementById('was_vol')||{}).value) || 0;
@@ -63017,7 +63156,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // ==================== UPDATE CHECKER ====================
-    var currentVersion = 'v11.82';
+    var currentVersion = 'v11.83';
     
     // ════════════════════════════════════════════════════
     // UPDATE SYSTEM — Redesigned v9.63
@@ -65592,13 +65731,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // string), which avoids the 404.
     // ═══════════════════════════════════════════════════════════════
     (function() {
-        var NUKE_KEY = 'sw_nuke_v1182_done';
+        var NUKE_KEY = 'sw_nuke_v1183_done';
         if (localStorage.getItem(NUKE_KEY)) return; // already ran
         if (!('serviceWorker' in navigator) || !('caches' in window)) return;
         // Mark done FIRST to prevent reload loop
         localStorage.setItem(NUKE_KEY, '1');
         // Clear older nuke keys
-        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done'].forEach(function(k){
+        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done','sw_nuke_v1182_done'].forEach(function(k){
             try { localStorage.removeItem(k); } catch(e){}
         });
         // Unregister all SWs and delete all caches, then reload SAME url (no query param)
@@ -73729,6 +73868,36 @@ function run(){if(!G('root'))return;try{var rk=localStorage.getItem('ww_was_runm
     #c14b_root .c14b-slr span{color:#cbd5e1;text-align:right}
     #c14b_root .c14b-sld{font-size:.6rem;color:#64748b;margin:-2px 0 6px 50px;line-height:1.35}
     #c14b_root .c14b-wir{border:1.5px solid;border-radius:8px;padding:8px 10px;font-size:.74rem;margin-top:8px;line-height:1.5}
+    /* v11.83 — #8 ❄ cold-weather target (c8w-) */
+    #c8r_root .c8w{margin-top:9px;border:1px solid #1e3a5f;border-radius:9px;padding:8px;background:rgba(56,189,248,.04)}
+    #c8r_root .c8w-tog{display:flex;justify-content:space-between;align-items:center;width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 10px;color:#cbd5e1;font-weight:800;font-size:.76rem;cursor:pointer}
+    #c8r_root .c8w-tog b{font-size:.64rem;padding:2px 9px;border-radius:10px;background:#1e293b;color:#94a3b8}
+    #c8r_root .c8w-tog.c8w-on{border-color:#38bdf8;background:rgba(56,189,248,.1);color:#e0f2fe}
+    #c8r_root .c8w-tog.c8w-on b{background:#0369a1;color:#e0f2fe}
+    #c8r_root .c8w-sum{font-size:.68rem;color:#94a3b8;margin-top:5px;line-height:1.4}
+    #c8r_root .c8w-sum b{color:#7dd3fc}
+    #c8r_root input.c8w-auto{border-color:#0369a1 !important;background:rgba(56,189,248,.07) !important}
+    #c8r_root .c8w-res{margin-top:9px;background:#0c1426;border:1px solid #1e3a5f;border-left:3px solid #38bdf8;border-radius:8px;padding:8px 10px}
+    #c8r_root .c8w-l{font-size:.58rem;font-weight:800;letter-spacing:.06em;color:#7dd3fc}
+    #c8r_root .c8w-big{font-size:1.6rem;font-weight:900;color:#7dd3fc;font-variant-numeric:tabular-nums;line-height:1.1}
+    #c8r_root .c8w-big small{font-size:.74rem;color:#94a3b8;font-weight:700;margin-left:4px}
+    #c8r_root .c8w-x{font-size:.7rem;color:#cbd5e1;line-height:1.45;margin-top:3px}
+    #c8r_root .c8w-note{font-size:.68rem;line-height:1.45;border-radius:7px;padding:6px 8px;margin-top:7px}
+    #c8r_root .c8w-dn{background:rgba(56,189,248,.08);color:#bae6fd}
+    #c8r_root .c8w-up{background:rgba(251,191,36,.08);color:#fde68a}
+    #c8r_root .c8w-h{display:flex;justify-content:space-between;gap:6px;font-size:.6rem;font-weight:800;color:#7dd3fc;letter-spacing:.05em;margin-top:11px;text-transform:uppercase}
+    #c8r_root .c8w-h span{color:#64748b;font-weight:600;letter-spacing:0;text-transform:none}
+    #c8r_root .c8w-lad{width:100%;border-collapse:collapse;font-size:.7rem;font-variant-numeric:tabular-nums;margin-top:4px}
+    #c8r_root .c8w-lad th{color:#64748b;font-size:.58rem;text-align:right;padding:4px 3px;border-bottom:1px solid #1e3a5f}
+    #c8r_root .c8w-lad th:first-child,#c8r_root .c8w-lad td:first-child{text-align:left}
+    #c8r_root .c8w-lad td{padding:5px 3px;border-bottom:1px solid #1e293b;text-align:right;color:#cbd5e1}
+    #c8r_root .c8w-lad td:not(:first-child),#c8r_root .c8w-lad th{white-space:nowrap}
+    #c8r_root .c8w-lad td small{color:#64748b;font-size:.58rem}
+    #c8r_root .c8w-lad tr.c8w-now td{background:rgba(56,189,248,.13);color:#fff;font-weight:800}
+    #c8r_root .c8w-lad tr.c8w-base td{color:#94a3b8}
+    #c8r_root .c8w-lad td.c8w-ob{color:#fbbf24}
+    #c8r_root .c8w-tag{font-size:.54rem;color:#7dd3fc;font-weight:800;margin-left:3px;text-transform:uppercase}
+    #c8r_root .c8w-cp{display:block;width:100%;margin-top:7px;background:rgba(56,189,248,.08);border:1px solid #0369a1;color:#bae6fd;border-radius:8px;padding:8px;font-weight:800;font-size:.72rem;cursor:pointer}
     /* v11.55 — #14 What-if additions + sandbox ELI5 */
     #c14b_root .c14b-pmh{width:100%;font-size:.62rem;color:#a5b4fc;margin-top:4px}
     #c14b_root .c14b-pml{background:none;border:none;color:#a5b4fc;text-decoration:underline;font-size:.62rem;padding:0;cursor:pointer}
@@ -83837,7 +84006,7 @@ window.WDD_E5 = {
 /* v11.79 — What's New, enhanced: catch-up, search, filters, dated timeline, short cards (wnx-) */
 (function () {
     if (typeof WN_ENTRIES === 'undefined') return;
-    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
+    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29", "v11.83": "2026-12-02"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
     var PAGE = 25, S = { q: '', f: 'all', n: PAGE, open: {} };
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function versions() { var seen = {}, o = []; WN_ENTRIES.forEach(function (e) { if (!seen[e.ver]) { seen[e.ver] = 1; o.push(e.ver); } }); return o; }
