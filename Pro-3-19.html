@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
     
     
-    <title>WW Operator Pro-Calc v11.98</title>
+    <title>WW Operator Pro-Calc v11.99</title>
     <style>
         /* ═══════════════════════════════════════════════════════════════════
            THEME SYSTEM v10.10.11 — rebuilt from scratch using CSS variables
@@ -2222,6 +2222,14 @@
         #pmr_root .pmr-meta small, #pmr_root .pmr-in small { display:block; font-size:.62rem; color:#94a3b8; margin-bottom:2px; }
         #pmr_root .pmr-meta input, #pmr_root .pmr-in input, #pmr_root .pmr-t input { width:100%; box-sizing:border-box; padding:6px 7px; background:#0f172a; border:1px solid #334155; border-radius:6px; color:#f8fafc; font-size:.8rem; font-family:inherit; }
         #pmr_root .pmr-in input { color:#7dd3fc; }
+        #pmr_root .pmr-src { display:block; margin-top:3px; font-size:.62rem; line-height:1.35; color:#94a3b8; }
+        #pmr_root .pmr-src.from { color:#7dd3fc; }
+        #pmr_root .pmr-src.none { color:#64748b; font-style:italic; }
+        #pmr_root .pmr-src.mine { color:#fbbf24; }
+        #pmr_root .pmr-src button { margin-left:2px; padding:1px 7px; border-radius:999px; border:1px solid currentColor; background:transparent; color:inherit; font:inherit; font-weight:800; cursor:pointer; }
+        body.light-theme #permitOverlay > div:first-of-type > div > div:first-child { color:#f8fafc !important; }
+        body.light-theme #permitOverlay .permit-tab { color:#64748b !important; }
+        body.light-theme #permitOverlay .permit-tab.active { color:#0f172a !important; font-weight:700; }
         #pmr_root .pmr-meta b { display:block; padding:6px 0; font-size:.86rem; }
         #pmr_root .pmr-tw { overflow-x:auto; margin-top:8px; }
         #pmr_root .pmr-t { width:100%; border-collapse:collapse; font-size:.76rem; }
@@ -7394,7 +7402,7 @@ body.light-theme .card-header h2 .cnh-s { color: #64748b; }
             <button onclick="openDailyLog()" title="Daily Operator Log" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(16,185,129,0.15);color:#34d399;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;">📋 Daily Log</button>
             <button id="headerInstallBtn" onclick="installApp()" title="Install App" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(59,130,246,0.15);color:#60a5fa;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;display:none;">📲 Install</button>
             <button id="verChip" class="ver-chip" onclick="checkForUpdates()" title="Tap to check for updates">
-                <span class="vc-dot"></span><span id="verChipLabel">v11.98</span>
+                <span class="vc-dot"></span><span id="verChipLabel">v11.99</span>
             </button>
             <button id="offlineChip" class="ver-chip" onclick="offlineChipInfo()" title="Connection status" style="border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.12);color:#86efac;">
                 <span id="offlineChipDot" style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span><span id="offlineChipLabel">Online</span>
@@ -24370,7 +24378,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     </div><!-- /calcs-layout -->
     <div class="version">
         <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px;">Built by <b>Armand Frazier Sr.</b> | Houston, TX</div>
-        WW Pro-Calc v11.98 – <span id="footerCalcCount">135</span> Calculators + <span id="footerWizCount">71</span> Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
+        WW Pro-Calc v11.99 – <span id="footerCalcCount">135</span> Calculators + <span id="footerWizCount">71</span> Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
     </div>
 </div>
 
@@ -25307,6 +25315,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // The modal renders fresh from this array every time it opens — no stale HTML.
 
     var WN_ENTRIES = [
+        {
+            ver: 'v11.99',
+            badge: 'v11.99', badgeBg: 'linear-gradient(135deg,#10b981,#38bdf8)', badgeColor: '#0b1220',
+            title: '🧂 Permit Reader — today’s numbers + alkalinity',
+            desc: '• Permit → Targets boxes now fill from today’s Plant tab and the Daily Log, and each box says where its number came from.\n• Typed your own? The line turns amber with “↺ use it” to go back. An old Plant Snapshot (over a week) is flagged.\n• New 🧂 Alkalinity left card: effluent alkalinity vs 50 minimum / 100 preferred (Minnesota PCA), room for more ammonia, and an influent-vs-effluent balance check (7.14 per mg/L nitrified).\n• What if: influent ammonia slider + Alkalinity tile; starts from today’s effluent lab numbers.\n• Daily Log: Effluent Alkalinity and a new Influent Alkalinity box. The alkalinity calculator now gets influent; #99 still gets effluent.\n• Light theme: Permit screen title and selected tab are readable again.',
+            action: function() { closeWhatsNew(); if (typeof switchModule === 'function') { switchModule('permit', null); setTimeout(function () { if (typeof showPermitTab === 'function') showPermitTab('setup', document.querySelectorAll('.permit-tab')[1]); }, 60); } }
+        },
         {
             ver: 'v11.98',
             badge: 'v11.98', badgeBg: 'linear-gradient(135deg,#10b981,#38bdf8)', badgeColor: '#0b1220',
@@ -64558,7 +64573,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // ==================== UPDATE CHECKER ====================
-    var currentVersion = 'v11.98';
+    var currentVersion = 'v11.99';
     
     // ════════════════════════════════════════════════════
     // UPDATE SYSTEM — Redesigned v9.63
@@ -65423,11 +65438,38 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         return P;
     }
 
+    // ---------- today's readings: Plant tab (Assessment + today's Snapshot + today's Daily Log), then Snapshot, then Daily Log (7 days) ----------
+    function today() {
+        var o = {}, put = function (k, v, from) { v = num(v); if (v != null && o[k] == null) o[k] = { v: v, from: from }; }, PT = 'Plant tab · today';
+        try {
+            if (typeof paxInit === 'function' && typeof paxReady !== 'undefined' && !paxReady) paxInit();
+            var b = (typeof paxBring === 'function') ? paxBring() : { v: {} }, d = {}, srt = null;
+            (typeof PAX_ALL !== 'undefined' ? PAX_ALL : []).forEach(function (k) { var v = (typeof PAX !== 'undefined' && PAX.v) ? num(PAX.v[k]) : null; d[k] = v != null ? v : (b.v && b.v[k] != null ? b.v[k] : null); });
+            var t = (typeof paxRunTiles === 'function' && typeof paxPlant === 'function') ? paxRunTiles(d, paxPlant()) : [];
+            t.forEach(function (x) { if (x && x.t && x.t.k === 'srt' && x.r && x.r.v != null) srt = x.r.v; });
+            put('temp', d.aer_temp, PT); put('mlss', d.mlss, PT); put('srt', srt != null ? Math.round(srt * 10) / 10 : null, PT); put('flow', d.flow, PT);
+            put('nh3', d.nh3, PT); put('cbod', d.eff_bod, PT); put('tss', d.eff_tss, PT);
+        } catch (e) {}
+        try {
+            var p = (typeof psLoad === 'function') ? psLoad() : {}, ts = num(localStorage.getItem('ww_plant_snapshot_ts_v1')), sd = ts ? new Date(ts) : null;
+            var sl = 'Plant Snapshot' + (sd ? ' · ' + (sd.getMonth() + 1) + '/' + sd.getDate() : ''), old = !ts || (Date.now() - ts) > 7 * 864e5;
+            put('mlss', p.mlss, sl); put('flow', p.flow, sl); ['mlss', 'flow'].forEach(function (k) { if (o[k] && o[k].from === sl) o[k].old = old; });
+        } catch (e) {}
+        try {
+            var logs = (JSON.parse(localStorage.getItem('ww_daily_logs_v1') || '[]') || []).filter(function (l) { return l && l.fields; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+            var cut = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+            [['alk', 'dl_alk'], ['alkin', 'dl_inf_alk'], ['nh3in', 'dl_inf_nh3']].forEach(function (q) {
+                for (var i = 0; i < logs.length; i++) { var dd = String(logs[i].date || '').slice(0, 10); if (dd < cut) break; var v = num(logs[i].fields[q[1]]); if (v != null) { put(q[0], v, 'Daily Log · ' + dd.slice(5).replace('-', '/')); break; } }
+            });
+        } catch (e) {}
+        return o;
+    }
     // ---------- plant targets ----------
     function targets(P) {
-        var T = S.T, s = (typeof psLoad === 'function') ? psLoad() : {}, R = {}, by = {};
+        var T = S.T, D = today(), R = {}, by = {};
         P.rows.forEach(function (r) { by[r.key] = r; });
-        var temp = num(T.temp) != null ? num(T.temp) : num(s.temperature), mNow = num(T.mlss) != null ? num(T.mlss) : num(s.mlss), sNow = num(T.srt) != null ? num(T.srt) : num(s.srt);
+        var dv = function (k) { return num(T[k]) != null ? num(T[k]) : (D[k] ? D[k].v : null); };
+        var temp = num(T.temp), mNow = dv('mlss'), sNow = dv('srt'); R.D = D; R.nIn = dv('nh3in'); R.alk = dv('alk'); R.alkIn = dv('alkin'); R.nOut = D.nh3 ? D.nh3.v : null;
         var m20 = num(($('srt_min20') || {}).value) || 8, band = (typeof _srtProcTarget === 'object' && _srtProcTarget) ? _srtProcTarget : null;
         R.temp = temp; R.mNow = mNow; R.sNow = sNow; R.m20 = m20; R.band = band; R.nh3 = by.nh3; R.cbod = by.cbod || by.bod; R.tss = by.tss; R.flow = P.meta.flow; R.peak = P.meta.peak;
         R.nit = !!(by.nh3 && typeof by.nh3.avg === 'number');
@@ -65437,7 +65479,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             R.mLo = Math.round(mNow * R.sLo / sNow / 50) * 50; R.mHi = Math.round(mNow * R.sHi / sNow / 50) * 50;
             try { var o14 = (typeof c14bCalc === 'function') ? c14bCalc() : null; if (o14 && o14.ok && o14.xMax > 0) { R.cap = Math.floor(o14.xMax / 50) * 50; if (R.cap < R.mHi) R.mHi = R.cap; } } catch (e) {}
         }
-        R.alkUse = R.nit && num(T.nh3in) > 0 ? (num(T.nh3in) - by.nh3.avg) * 7.14 : null;
+        R.alkUse = R.nit && R.nIn > 0 ? (R.nIn - by.nh3.avg) * 7.14 : null;
         if (P.para.cl2 && P.meta.peak && P.para.cl2.ct) R.ccGal = P.meta.peak * P.para.cl2.ct;
         return R;
     }
@@ -65445,6 +65487,17 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // ---------- drawing ----------
     function step(n, t, sub) { return '<div class="pmr-sh"><span class="pmr-n">' + n + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
     function cell(v) { return v == null || v === '' ? '<span class="pmr-dim">—</span>' : typeof v === 'number' ? F(v, v % 1 ? (v < 10 ? 1 : 2) : 0) : esc(v); }
+    // One blue box + a line saying where its number came from
+    function box(k, lab, val, D, dec) {
+        var typed = num(S.T[k]), d = D[k], src;
+        if (k === 'temp') src = d ? '<span class="pmr-src">Today ' + F(d.v, 1) + ' °C on the Plant tab' + (typed == null || Math.abs(typed - d.v) > 0.05 ? ' <button type="button" onclick="pmr.use(\'temp\',' + d.v + ')">use it</button>' : '') + '<br>Winter is colder — type your coldest month.</span>' : '<span class="pmr-src">Type your coldest month — not on the Plant tab.</span>';
+        else if (typed != null && d && Math.abs(typed - d.v) > Math.pow(10, -dec) / 2) src = '<span class="pmr-src mine">Yours · ' + esc(d.from.split(' · ')[0]) + ' says ' + F(d.v, dec) + ' <button type="button" onclick="pmr.use(\'' + k + '\')">↺ use it</button></span>';
+        else if (typed != null && d) src = '<span class="pmr-src">✓ Same as ' + esc(d.from) + '</span>';
+        else if (typed != null) src = '<span class="pmr-src">Yours — clear the box to go back</span>';
+        else if (d) src = d.old ? '<span class="pmr-src mine">from ' + esc(d.from) + ' — over a week old. Type today’s.</span>' : '<span class="pmr-src from">from ' + esc(d.from) + '</span>';
+        else src = '<span class="pmr-src none">' + (k === 'alk' || k === 'alkin' || k === 'nh3in' ? 'Not in the Daily Log this week — type it' : 'Not on the Plant tab today — type it') + '</span>';
+        return '<div><small>' + lab + '</small><input inputmode="decimal" placeholder="—" value="' + esc(val == null ? '' : val) + '" oninput="pmr.t(\'' + k + '\',this.value)">' + src + '</div>';
+    }
     function draw() {
         var root = $('pmr_root'); if (!root) return;
         var P = S.P, h = '<div class="pmr">';
@@ -65484,15 +65537,24 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         h += '</div>'; root.innerHTML = h;
     }
     function targetsHTML(P) {
-        var R = targets(P), T = S.T, tab = S.tab === 'wi' ? 'wi' : 'tg', h = step(3, 'What the plant should run at', 'Worked backward from the limits. Blue numbers come from your Plant Snapshot — change them to try.');
+        var R = targets(P), T = S.T, tab = S.tab === 'wi' ? 'wi' : 'tg', h = step(3, 'What the plant should run at', 'Worked backward from the limits. Blue boxes fill from today’s Plant tab and Daily Log — type over any of them to try.');
         h += '<div class="pmr-tabs"><button type="button" class="' + (tab === 'tg' ? 'on' : '') + '" onclick="pmr.tab(\'tg\')">🎯 Targets</button><button type="button" class="' + (tab === 'wi' ? 'on' : '') + '" onclick="pmr.tab(\'wi\')">🧪 What if</button></div>';
         if (tab === 'tg') {
-        h += '<div class="pmr-in"><div><small>Coldest water, °C</small><input inputmode="decimal" value="' + esc(R.temp == null ? '' : R.temp) + '" oninput="pmr.t(\'temp\',this.value)"></div><div><small>MLSS now, mg/L</small><input inputmode="decimal" value="' + esc(R.mNow == null ? '' : R.mNow) + '" oninput="pmr.t(\'mlss\',this.value)"></div><div><small>SRT now, days</small><input inputmode="decimal" value="' + esc(R.sNow == null ? '' : R.sNow) + '" oninput="pmr.t(\'srt\',this.value)"></div><div><small>Influent NH₃-N, mg/L</small><input inputmode="decimal" placeholder="opt" value="' + esc(T.nh3in || '') + '" oninput="pmr.t(\'nh3in\',this.value)"></div></div>';
+        h += '<div class="pmr-in">' + box('temp', 'Coldest water, °C', R.temp, R.D, 1) + box('mlss', 'MLSS now, mg/L', R.mNow, R.D, 0) + box('srt', 'SRT now, days', R.sNow, R.D, 1) + box('nh3in', 'Influent NH₃-N, mg/L', R.nIn, R.D, 1) + box('alkin', 'Influent alkalinity, mg/L', R.alkIn, R.D, 0) + box('alk', 'Effluent alkalinity, mg/L', R.alk, R.D, 0) + '</div>';
         var C = [];
         if (R.nit) {
             C.push({ ic: '🦠', h: 'Nitrify all year', why: 'NH₃-N ' + cell(R.nh3.avg) + ' mg/L daily avg' + (R.nh3.max != null ? ', ' + cell(R.nh3.max) + ' daily max' : ''),
                 big: R.floor != null ? 'SRT ≥ ' + F(R.floor, 1) + ' d' : 'Add coldest water °C', c: '#4ade80',
-                line: R.floor != null ? 'The bugs that eat ammonia need at least this long at your coldest water' + (R.sNow > 0 ? ' — you run ' + F(R.sNow, 1) + ' d.' : '.') : 'Enter your coldest water temperature.', say: R.floor != null ? 'The bugs that remove ammonia grow slowly, and slower in cold water. #5’s minimum ' + F(R.m20, 0) + ' days at 20 °C × 1.072^(20 − ' + F(R.temp, 1) + ') = <b>' + F(R.floor, 1) + ' days</b> at your coldest water. Keep aeration DO at 2.0 mg/L or more (TN Design Criteria Ch. 8).' + (R.alkUse != null ? ' Nitrifying ' + F(num(T.nh3in) - R.nh3.avg, 1) + ' mg/L of ammonia uses about <b>' + F(R.alkUse) + ' mg/L of alkalinity</b> (7.14 per mg) — check #99 so pH stays in the permit range.' : ' Add influent NH₃-N to see how much alkalinity nitrification uses.') : 'Enter your coldest water temperature to size the SRT.', go: [5, 99] });
+                line: R.floor != null ? 'The bugs that eat ammonia need at least this long at your coldest water' + (R.sNow > 0 ? ' — you run ' + F(R.sNow, 1) + ' d.' : '.') : 'Enter your coldest water temperature.', say: R.floor != null ? 'The bugs that remove ammonia grow slowly, and slower in cold water. #5’s minimum ' + F(R.m20, 0) + ' days at 20 °C × 1.072^(20 − ' + F(R.temp, 1) + ') = <b>' + F(R.floor, 1) + ' days</b> at your coldest water. Keep aeration DO at 2.0 mg/L or more (TN Design Criteria Ch. 8).' + ' The 🧂 Alkalinity card checks the other thing the ammonia bugs need.' : 'Enter your coldest water temperature to size the SRT.', go: [5, 99] });
+        }
+        if (R.nit) {
+            var AK = R.alk, AI = R.alkIn, nOut = R.nOut != null ? R.nOut : R.nh3.avg, cush = AK != null ? (AK - 50) / 7.14 : null;
+            var used = R.nIn > 0 ? Math.max(R.nIn - nOut, 0) * 7.14 : null, exp = AI != null && used != null ? AI - used : null;
+            var bal = exp == null ? '' : ' Influent ' + F(AI) + ' − nitrifying ' + F(R.nIn - nOut, 1) + ' × 7.14 (' + F(used) + ') ≈ <b>' + F(exp) + ' expected</b>' + (AK != null ? (Math.abs(AK - exp) <= 25 ? ' — your ' + F(AK) + ' matches.' : AK > exp ? ' — you measured ' + F(AK) + ', more than expected (denitrifying gives some back, or the samples were taken at different times).' : ' — you measured ' + F(AK) + ', <b>less than expected</b>: check the lab numbers or a chemical/pH upset.') : '.');
+            var big = AK != null ? F(AK) + ' mg/L' : exp != null ? '≈ ' + F(exp) + ' mg/L' : 'Add alkalinity', val = AK != null ? AK : exp;
+            C.push({ ic: '🧂', h: 'Alkalinity left', why: 'Effluent alkalinity · nitrifying uses 7.14 mg/L for every mg/L of ammonia', big: big, c: val == null ? '#94a3b8' : val < 50 ? '#f87171' : val < 100 ? '#fbbf24' : '#4ade80',
+                line: val == null ? 'Type your effluent and influent alkalinity (the Daily Log fills them).' : (AK == null ? 'Estimated from influent — type effluent alkalinity to check it. ' : '') + (val < 50 ? '<b>Under 50 — nitrification and pH are at risk.</b> Feed alkalinity (#99).' : val < 100 ? 'Over the 50 minimum, under the 100 preferred.' : 'Plenty — over the 100 preferred.') + (val > 50 ? ' Room for ' + F((val - 50) / 7.14, 1) + ' mg/L more ammonia before 50.' : ''),
+                say: 'Keep effluent alkalinity at least <b>50 mg/L as CaCO₃, 100 preferred</b> (Minnesota PCA, nitrification process-control guide wq-wwtp8-30). ' + (val != null ? 'Each extra mg/L of ammonia nitrified uses 7.14 mg/L, so (' + F(val) + ' − 50) ÷ 7.14 = <b>' + F(Math.max((val - 50) / 7.14, 0), 1) + ' mg/L</b> more ammonia before you reach 50.' : '') + (bal || (R.nIn > 0 ? ' Add influent alkalinity to check the balance.' : ' Add influent NH₃-N and alkalinity to check the balance.')) + ' #99 sizes the chemical feed.', go: [99] });
         }
         if (R.band) C.push({ ic: '📅', h: 'SRT window', why: (R.band.name || 'Your process') + ' band ' + R.band.lo + '–' + R.band.hi + ' d' + (R.floor != null ? ', nitrification floor ' + F(R.floor, 1) + ' d' : ''),
             big: R.squeeze ? 'Floor is over the band' : F(R.sLo, 1) + ' – ' + F(R.sHi, 0) + ' d', c: R.squeeze ? '#f87171' : '#4ade80', line: R.squeeze ? 'Cold water pushes the ammonia floor past the band — run long.' : R.sNow > 0 ? 'Today ' + F(R.sNow, 1) + ' d — ' + (R.sNow < R.sLo ? 'too short, waste less.' : R.sNow > R.sHi ? 'too long, waste more.' : 'inside.') : 'Add today’s SRT to compare.',
@@ -65504,7 +65566,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         if (R.tss) C.push({ ic: '🌫', h: 'Clear effluent', why: 'TSS ' + cell(R.tss.avg) + ' mg/L daily avg' + (R.tss.max != null ? ', ' + cell(R.tss.max) + ' daily max' : ''), big: 'SVI 50–150 · low blanket', c: '#38bdf8', line: 'Good settling and a clarifier that isn’t overloaded.', say: 'Solids leave over the weir when the sludge settles poorly or the clarifier is overloaded. Keep SVI in #2’s EAS band (50–150, PA DEP Module 16), solids loading under #14’s band, and the blanket low (#128).', go: [2, 14, 128] });
         if (R.ccGal) C.push({ ic: '🧪', h: 'Chlorine contact', why: cell(P.para.cl2.min) + ' mg/L after ' + cell(P.para.cl2.ct) + ' min at the ' + F(R.peak) + ' gpm peak', big: '≥ ' + F(R.ccGal) + ' gal', c: '#38bdf8', line: 'Contact basin needed at the permitted peak.', say: F(R.peak) + ' gpm × ' + cell(P.para.cl2.ct) + ' min = <b>' + F(R.ccGal) + ' gallons</b> of contact basin needed at the permitted peak. #6 checks your basin against it. Dechlorinate to under ' + cell(P.para.cl2.dechlor) + ' mg/L before the outfall.', go: [6] });
         if (P.para.do) C.push({ ic: '🫧', h: 'Effluent DO', why: 'At least ' + cell(P.para.do.min) + ' mg/L at the outfall', big: '≥ ' + cell(P.para.do.min) + ' mg/L', c: '#38bdf8', line: 'At the outfall, after dechlorination.', say: 'This is the water leaving the plant, not the basin. Dechlorination can pull DO down; post-aeration or a cascade brings it back.', go: [] });
-        if (R.flow) C.push({ ic: '📈', h: 'Flow vs. permit', why: F(R.flow, 2) + ' MGD annual average', big: '75% = ' + F(R.flow * 0.75, 3) + ' · 90% = ' + F(R.flow * 0.9, 3), c: '#a78bfa', line: 'Plan at 75%, get authorization to build at 90% (3 months in a row).', say: '30 TAC §305.126(a): at 75% of permitted flow for 3 months in a row, start engineering and financial planning; at 90% for 3 months, get authorization to start building. Plant Snapshot tracks your flow against it.', go: [] });
+        if (R.flow) C.push({ ic: '📈', h: 'Flow vs. permit', why: F(R.flow, 2) + ' MGD annual average', big: '75% = ' + F(R.flow * 0.75, 3) + ' · 90% = ' + F(R.flow * 0.9, 3), c: '#a78bfa', line: 'Plan at 75%, get authorization to build at 90% (3 months in a row).', say: '30 TAC §305.126(a): at 75% of permitted flow for 3 months in a row, start engineering and financial planning; at 90% for 3 months, get authorization to start building. The What-if flow slider starts at today’s flow.', go: [] });
         var warn = P.rows.filter(function (r) { return typeof r.avg === 'number' && r.key !== 'flow' && r.key !== 'ecoli' && r.key !== 'ent'; });
         if (warn.length) C.push({ ic: '🚦', h: 'Early-warning lines', why: '80% of each daily average (app convention)', big: warn.map(function (r) { return r.label + ' ' + F(r.avg * 0.8, r.avg * 0.8 % 1 ? 1 : 0); }).join(' · '), c: '#fbbf24', line: 'Above these, check the cards before the monthly average gets close.', say: 'A lab result above these isn’t a violation yet — it’s your cue to look at the cards above before the monthly average gets close.', go: [] });
         h += '<div class="pmr-cards">' + C.map(function (c) {
@@ -65524,18 +65586,19 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     var WI = null;
     function wiBase(P, R) {
         var by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
-        var s = (typeof psLoad === 'function') ? psLoad() : {};
+        var D = R.D || {}, dv = function (k) { return D[k] ? D[k].v : null; };
         var lim = function (k) { return by[k] && typeof by[k].avg === 'number' ? by[k].avg : null; };
         return {
             temp: R.temp != null ? R.temp : 15,
-            flow: num(s.flow) || (P.meta.flow ? Math.round(P.meta.flow * 0.6 * 100) / 100 : 1),
+            flow: dv('flow') || (P.meta.flow ? Math.round(P.meta.flow * 0.6 * 100) / 100 : 1),
             srt: R.sNow > 0 ? R.sNow : (R.band ? (R.band.lo + R.band.hi) / 2 : 20),
             peak: P.meta.peak || 0,
             cc: num(S.T.cc) || 0,
-            nh3: lim('nh3') != null ? Math.round(lim('nh3') * 0.5 * 10) / 10 : null,
-            cbod: lim('cbod') != null ? Math.round(lim('cbod') * 0.5 * 10) / 10 : (lim('bod') != null ? Math.round(lim('bod') * 0.5 * 10) / 10 : null),
-            tss: lim('tss') != null ? Math.round(lim('tss') * 0.5 * 10) / 10 : null,
-            _g: { temp: R.temp == null, flow: !num(s.flow), srt: !(R.sNow > 0), nh3: true, cbod: true, tss: true }
+            nh3: lim('nh3') != null ? (dv('nh3') != null ? dv('nh3') : Math.round(lim('nh3') * 0.5 * 10) / 10) : null,
+            nin: (R.alk != null || R.alkIn != null) && R.nIn > 0 ? R.nIn : null,
+            cbod: (lim('cbod') != null || lim('bod') != null) ? (dv('cbod') != null ? dv('cbod') : Math.round((lim('cbod') != null ? lim('cbod') : lim('bod')) * 0.5 * 10) / 10) : null,
+            tss: lim('tss') != null ? (dv('tss') != null ? dv('tss') : Math.round(lim('tss') * 0.5 * 10) / 10) : null,
+            _g: { temp: R.temp == null, flow: !dv('flow'), srt: !(R.sNow > 0), nh3: dv('nh3') == null, cbod: dv('cbod') == null, tss: dv('tss') == null }
         };
     }
     function wiSl(k, lab, v, mi, ma, st, unit, help, guess) {
@@ -65552,6 +65615,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         h += wiSl('srt', 'SRT you run', w.srt, 3, 45, 0.5, 'd', 'Waste less → longer SRT → more MLSS. Waste more → shorter.', g('srt'));
         if (P.meta.flow) h += wiSl('flow', 'Flow', w.flow, Math.round(P.meta.flow * 0.2 * 100) / 100, Math.round(P.meta.flow * 1.3 * 100) / 100, 0.01, 'MGD', 'Higher flow carries more pounds out at the same mg/L.', g('flow'));
         if (w.nh3 != null) h += wiSl('nh3', 'Effluent NH₃-N', w.nh3, 0, Math.max(15, w.nh3 * 2), 0.1, 'mg/L', 'Slide to a lab result.', g('nh3'));
+        if (w.nin != null) h += wiSl('nin', 'Influent NH₃-N', w.nin, 0, Math.max(60, Math.round(w.nin * 2)), 0.5, 'mg/L', 'More ammonia coming in uses more alkalinity to nitrify.', false);
         if (w.cbod != null) h += wiSl('cbod', 'Effluent CBOD₅', w.cbod, 0, 30, 0.5, 'mg/L', 'Slide to a lab result.', g('cbod'));
         if (w.tss != null) h += wiSl('tss', 'Effluent TSS', w.tss, 0, 60, 0.5, 'mg/L', 'Slide to a lab result.', g('tss'));
         if (P.meta.peak && P.para.cl2) h += wiSl('peak', '2-hr peak', w.peak, Math.round(P.meta.peak * 0.3), Math.round(P.meta.peak * 1.3), 10, 'gpm', 'Contact time gets shorter as the peak rises.') +
@@ -65560,10 +65624,10 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         return h;
     }
     function wiOut(P, R, w) {
-        var by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
+        var B0 = wiBase(P, R), by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
         var G = '#4ade80', A = '#fbbf24', Rd = '#f87171', T = [];
         // Red and amber tiles carry the card(s) that fix them
-        var GO = { 'Ammonia floor': [5, 8], 'SRT band': [5, 8], 'MLSS at that SRT': [10, 14], 'NH₃-N': [5, 99], 'CBOD₅': [4, 5], 'TSS': [2, 14, 128], 'Chlorine contact': [6] };
+        var GO = { 'Ammonia floor': [5, 8], 'SRT band': [5, 8], 'MLSS at that SRT': [10, 14], 'NH₃-N': [5, 99], 'CBOD₅': [4, 5], 'TSS': [2, 14, 128], 'Chlorine contact': [6], 'Alkalinity left': [99] };
         var tile = function (ic, lab, big, sub, c) { var go = (c === A || c === Rd) && GO[lab] ? '<div class="pmr-go pmr-wgo">' + GO[lab].map(function (n) { return '<button type="button" onclick="pmr.go(' + n + ')">#' + n + ' →</button>'; }).join('') + '</div>' : ''; return '<div class="pmr-wt" style="border-color:' + c + '"><div class="pmr-wl">' + ic + ' ' + lab + '</div><div class="pmr-wb" style="color:' + c + '">' + big + '</div><div class="pmr-ws">' + sub + '</div>' + go + '</div>'; };
         // Nitrification floor vs the SRT you run
         if (R.nit) {
@@ -65574,6 +65638,11 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         if (R.mNow > 0 && R.sNow > 0) {
             var mm = Math.round(R.mNow * w.srt / R.sNow / 10) * 10, cap = R.cap, over = cap != null && mm > cap;
             T.push(tile('🟤', 'MLSS at that SRT', F(mm) + ' mg/L', (over ? '<b>Over the #14 clarifier cap ' + F(cap) + '</b>' : 'Today ' + F(R.mNow) + ' at ' + F(R.sNow, 1) + ' d') + ' (app convention: same growth as today)', over ? Rd : G));
+        }
+        if (w.nin != null && R.nIn > 0 && (R.alk != null || R.alkIn != null)) {
+            var nB = R.nOut != null ? R.nOut : (B0.nh3 != null ? B0.nh3 : 0), nW = w.nh3 != null ? w.nh3 : nB;
+            var base = R.alk != null ? R.alk : R.alkIn - (R.nIn - nB) * 7.14, al = base - ((w.nin - R.nIn) - (nW - nB)) * 7.14;
+            T.push(tile('🧂', 'Alkalinity left', al <= 0 ? 'Runs out' : F(al) + ' mg/L', (al <= 0 ? '<b>nitrifying that much would use it all — feed alkalinity</b>' : al < 50 ? '<b>under the 50 minimum — feed alkalinity</b>' : al < 100 ? 'over 50, under the 100 preferred' : 'over the 100 preferred') + ' · ' + F(w.nin, 1) + ' in − ' + F(nW, 1) + ' out = ' + F(w.nin - nW, 1) + ' mg/L nitrified × 7.14' + (R.alk == null ? ' (from influent alkalinity)' : ''), al < 50 ? Rd : al < 100 ? A : G));
         }
         if (P.meta.flow) {
             var pc = w.flow / P.meta.flow;
@@ -65611,6 +65680,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         meta: function (k, v) { if (!S.P) return; S.P.meta[k] = (k === 'flow' || k === 'peak') ? num(v) : v; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 600); },
         cell: function (i, j, v) { var r = S.P && S.P.rows[i]; if (!r) return; var x = num(v); r.cols[j] = x; r[['avg', 'wk7', 'max', 'grab'][j]] = x; if (j === 0) r.ok = x != null; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 600); },
         t: function (k, v) { S.T[k] = v; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 500); },
+        use: function (k, v) { S.T[k] = v == null ? '' : String(v); save(); draw(); },
         clear: function () { S.P = null; S.saved = ''; RUN = { busy: false }; save(); draw(); },
         go: function (n) { try { switchModule('calcs', null); } catch (e) {} setTimeout(function () { if (typeof calcIndexJump === 'function') calcIndexJump(n); }, 120); },
         save: function () {
@@ -65643,6 +65713,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
             var P = S.P; if (!P) return; var R = targets(P), B = wiBase(P, R); WI = {};
             if (k === 'cold') WI.temp = 12; if (k === 'storm' && P.meta.flow) WI.flow = P.meta.flow;
             if (k === 'young') WI.srt = Math.round(B.srt * 0.7 * 2) / 2;
+            if (k === 'upset' && B.nin != null) WI.nin = Math.round(B.nin * 1.4 * 2) / 2;
             if (k === 'upset' && B.nh3 != null) { var r = P.rows.filter(function (x) { return x.key === 'nh3'; })[0]; WI.nh3 = r && typeof r.avg === 'number' ? Math.round(r.avg * 1.5 * 10) / 10 : B.nh3; }
             S.tab = 'wi'; save(); draw(); var el = document.querySelector('#pmr_root .pmr-wi'); if (el) el.scrollIntoView({ block: 'start' });
         },
@@ -65656,8 +65727,9 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         document.querySelectorAll('.permit-tab').forEach(function(t) {
             t.style.borderBottomColor = 'transparent';
             t.style.color = '#94a3b8';
+            t.classList.remove('active');
         });
-        if (btn) { btn.style.borderBottomColor = '#3b82f6'; btn.style.color = '#f8fafc'; }
+        if (btn) { btn.style.borderBottomColor = '#3b82f6'; btn.style.color = '#f8fafc'; btn.classList.add('active'); }
         var tabs = ['dashboard','setup','dmrlog','interpreter'];
         tabs.forEach(function(t) {
             var el = document.getElementById('permit' + t.charAt(0).toUpperCase() + t.slice(1));
@@ -67604,13 +67676,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // string), which avoids the 404.
     // ═══════════════════════════════════════════════════════════════
     (function() {
-        var NUKE_KEY = 'sw_nuke_v1198_done';
+        var NUKE_KEY = 'sw_nuke_v1199_done';
         if (localStorage.getItem(NUKE_KEY)) return; // already ran
         if (!('serviceWorker' in navigator) || !('caches' in window)) return;
         // Mark done FIRST to prevent reload loop
         localStorage.setItem(NUKE_KEY, '1');
         // Clear older nuke keys
-        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done','sw_nuke_v1182_done','sw_nuke_v1183_done','sw_nuke_v1184_done','sw_nuke_v1185_done','sw_nuke_v1186_done','sw_nuke_v1187_done','sw_nuke_v1188_done','sw_nuke_v1189_done','sw_nuke_v1190_done','sw_nuke_v1191_done','sw_nuke_v1192_done','sw_nuke_v1193_done','sw_nuke_v1194_done','sw_nuke_v1195_done','sw_nuke_v1196_done','sw_nuke_v1197_done'].forEach(function(k){
+        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done','sw_nuke_v1182_done','sw_nuke_v1183_done','sw_nuke_v1184_done','sw_nuke_v1185_done','sw_nuke_v1186_done','sw_nuke_v1187_done','sw_nuke_v1188_done','sw_nuke_v1189_done','sw_nuke_v1190_done','sw_nuke_v1191_done','sw_nuke_v1192_done','sw_nuke_v1193_done','sw_nuke_v1194_done','sw_nuke_v1195_done','sw_nuke_v1196_done','sw_nuke_v1197_done','sw_nuke_v1198_done'].forEach(function(k){
             try { localStorage.removeItem(k); } catch(e){}
         });
         // Unregister all SWs and delete all caches, then reload SAME url (no query param)
@@ -69481,7 +69553,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         'dl_inf_flow','dl_eff_flow','dl_peak_flow','dl_ras_flow','dl_was_flow',
         'dl_ii_flow','dl_basin_vol','dl_clar_area','dl_weir_len','dl_design_flow',
         'dl_mlss','dl_mlvss','dl_do','dl_ph','dl_temp','dl_sv30',
-        'dl_ras_conc','dl_was_conc','dl_alk','dl_inf_nh3','dl_eff_nh3',
+        'dl_ras_conc','dl_was_conc','dl_alk','dl_inf_alk','dl_inf_nh3','dl_eff_nh3',
         'dl_our_do1','dl_our_do2','dl_our_time',
         'dl_inf_tss','dl_eff_tss','dl_target_srt','dl_srt_min20',
         'dl_inf_bod','dl_eff_bod','dl_blanket','dl_dig_ph','dl_dig_temp','dl_gas_prod',
@@ -69815,7 +69887,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         var our_do1   = dlGetVal('dl_our_do1');
         var our_do2   = dlGetVal('dl_our_do2');
         var our_time  = dlGetVal('dl_our_time');
-        var alk       = dlGetVal('dl_alk');
+        var alk       = dlGetVal('dl_inf_alk');
 
         var populated = [];
         var calcFunc = null;
@@ -70273,7 +70345,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         [['Influent Flow (MGD)',f['dl_inf_flow']],['Effluent Flow (MGD)',f['dl_eff_flow']],['Peak Flow (MGD)',f['dl_peak_flow']],['RAS Flow (GPD)',f['dl_ras_flow']],['WAS Flow (GPD)',f['dl_was_flow']]].forEach(function(r){win.document.write('<tr><td>'+r[0]+'</td><td>'+(r[1]||'—')+'</td></tr>');});
         win.document.write('</table>');
         win.document.write('<h2>Biological Process</h2><table><tr><th>Parameter</th><th>Value</th></tr>');
-        [['MLSS (mg/L)',f['dl_mlss']],['MLVSS (mg/L)',f['dl_mlvss']],['DO (mg/L)',f['dl_do']],['pH',f['dl_ph']],['Temp (°C)',f['dl_temp']],['SV30 (mL/L)',f['dl_sv30']],['RAS Conc (mg/L)',f['dl_ras_conc']],['Alkalinity (mg/L)',f['dl_alk']],['Inf NH3-N (mg/L)',f['dl_inf_nh3']]].forEach(function(r){win.document.write('<tr><td>'+r[0]+'</td><td>'+(r[1]||'—')+'</td></tr>');});
+        [['MLSS (mg/L)',f['dl_mlss']],['MLVSS (mg/L)',f['dl_mlvss']],['DO (mg/L)',f['dl_do']],['pH',f['dl_ph']],['Temp (°C)',f['dl_temp']],['SV30 (mL/L)',f['dl_sv30']],['RAS Conc (mg/L)',f['dl_ras_conc']],['Eff Alkalinity (mg/L)',f['dl_alk']],['Inf Alkalinity (mg/L)',f['dl_inf_alk']],['Inf NH3-N (mg/L)',f['dl_inf_nh3']]].forEach(function(r){win.document.write('<tr><td>'+r[0]+'</td><td>'+(r[1]||'—')+'</td></tr>');});
         win.document.write('</table>');
         win.document.write('<h2>Effluent Quality</h2><table><tr><th>Parameter</th><th>Value</th></tr>');
         [['Eff BOD (mg/L)',f['dl_eff_bod']||f['dl_eff_bod2']],['Eff TSS (mg/L)',f['dl_eff_tss']||f['dl_eff_tss2']],['Eff NH3-N (mg/L)',f['dl_eff_nh3']||f['dl_eff_nh32']],['Inf pH',f['dl_inf_ph']],['Eff pH',f['dl_eff_ph']],['Turbidity (NTU)',f['dl_turbidity']],['E.coli (MPN)',f['dl_ecoli']],['Cl2 Pre (mg/L)',f['dl_cl2_pre']],['Cl2 Post (mg/L)',f['dl_cl2_post']]].forEach(function(r){win.document.write('<tr><td>'+r[0]+'</td><td>'+(r[1]||'—')+'</td></tr>');});
@@ -78001,9 +78073,14 @@ tr:last-child td{border-bottom:0}
                             <div class="dl-range-hint">Same as MLSS if wasting from basin</div>
                         </div>
                         <div class="dl-field">
-                            <div class="dl-field-label">Alkalinity <span class="dl-field-unit">mg/L as CaCO₃</span></div>
-                            <input type="number" id="dl_alk" class="dl-input" step="1" min="0" placeholder="e.g. 150" oninput="dlOnInput(this,'dl_alk')">
-                            <div class="dl-range-hint">Minimum 80–100 for nitrification</div>
+                            <div class="dl-field-label">Effluent Alkalinity <span class="dl-field-unit">mg/L as CaCO₃</span></div>
+                            <input type="number" id="dl_alk" class="dl-input" step="1" min="0" placeholder="e.g. 120" oninput="dlOnInput(this,'dl_alk')">
+                            <div class="dl-range-hint">What's left after nitrifying. Keep ≥ 50, 100 preferred (MPCA)</div>
+                        </div>
+                        <div class="dl-field">
+                            <div class="dl-field-label">Influent Alkalinity <span class="dl-field-unit">mg/L as CaCO₃</span></div>
+                            <input type="number" id="dl_inf_alk" class="dl-input" step="1" min="0" placeholder="e.g. 320" oninput="dlOnInput(this,'dl_inf_alk')">
+                            <div class="dl-range-hint">Nitrifying uses 7.14 per mg/L of ammonia</div>
                         </div>
                         <div class="dl-field">
                             <div class="dl-field-label">Influent NH₃-N <span class="dl-field-unit">mg/L</span></div>
@@ -86201,7 +86278,7 @@ window.WDD_E5 = {
 /* v11.79 — What's New, enhanced: catch-up, search, filters, dated timeline, short cards (wnx-) */
 (function () {
     if (typeof WN_ENTRIES === 'undefined') return;
-    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29", "v11.83": "2026-12-02", "v11.84": "2026-12-02", "v11.85": "2026-12-03", "v11.86": "2026-12-03", "v11.87": "2026-12-07", "v11.88": "2026-12-08", "v11.89": "2026-12-08", "v11.90": "2026-12-08", "v11.91": "2026-12-22", "v11.92": "2026-12-23", "v11.93": "2026-12-24", "v11.94": "2026-12-27", "v11.95": "2026-12-27", "v11.96": "2026-12-27", "v11.97": "2026-12-28", "v11.98": "2026-12-28"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
+    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29", "v11.83": "2026-12-02", "v11.84": "2026-12-02", "v11.85": "2026-12-03", "v11.86": "2026-12-03", "v11.87": "2026-12-07", "v11.88": "2026-12-08", "v11.89": "2026-12-08", "v11.90": "2026-12-08", "v11.91": "2026-12-22", "v11.92": "2026-12-23", "v11.93": "2026-12-24", "v11.94": "2026-12-27", "v11.95": "2026-12-27", "v11.96": "2026-12-27", "v11.97": "2026-12-28", "v11.98": "2026-12-28", "v11.99": "2026-12-28"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
     var PAGE = 25, S = { q: '', f: 'all', n: PAGE, open: {} };
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function versions() { var seen = {}, o = []; WN_ENTRIES.forEach(function (e) { if (!seen[e.ver]) { seen[e.ver] = 1; o.push(e.ver); } }); return o; }
