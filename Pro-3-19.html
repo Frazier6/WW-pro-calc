@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
     
     
-    <title>WW Operator Pro-Calc v11.96</title>
+    <title>WW Operator Pro-Calc v11.97</title>
     <style>
         /* ═══════════════════════════════════════════════════════════════════
            THEME SYSTEM v10.10.11 — rebuilt from scratch using CSS variables
@@ -2201,6 +2201,94 @@
         body.light-theme .ofx-sheet .ofx-row { border-bottom-color:#e2e8f0; }
         body.light-theme .ofx-sheet .ofx-row small, body.light-theme .ofx-sheet .ofx-tip { color:#475569; }
         body.light-theme .ofx-sheet .ofx-b { background:#f1f5f9; border-color:#cbd5e1; color:#0f172a; }
+        #pmr_root .pmr { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:14px; margin-bottom:12px; color:#e2e8f0; }
+        #pmr_root .pmr-hd b { display:block; font-size:1rem; color:#f8fafc; }
+        #pmr_root .pmr-hd small { display:block; font-size:.74rem; color:#94a3b8; margin-top:2px; }
+        #pmr_root .pmr-sh { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:14px 0 6px; }
+        #pmr_root .pmr-sh b { font-size:.86rem; color:#f59e0b; }
+        #pmr_root .pmr-sh small { flex-basis:100%; font-size:.72rem; color:#94a3b8; padding-left:30px; margin-top:-4px; }
+        #pmr_root .pmr-n { width:22px; height:22px; border-radius:50%; background:#f59e0b; color:#0b1220; font-weight:900; font-size:.75rem; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+        #pmr_root .pmr-up { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+        #pmr_root .pmr-btn { position:relative; overflow:hidden; padding:9px 14px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#e2e8f0; font-weight:800; font-size:.82rem; cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-btn.go { background:rgba(16,185,129,.15); border-color:#10b981; color:#6ee7b7; }
+        #pmr_root .pmr-btn input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+        #pmr_root .pmr-tip { font-size:.7rem; color:#94a3b8; line-height:1.45; }
+        #pmr_root .pmr-run { font-size:.76rem; color:#7dd3fc; margin-top:8px; }
+        #pmr_root .pmr-bar { height:6px; border-radius:3px; background:#0f172a; overflow:hidden; margin-bottom:4px; }
+        #pmr_root .pmr-bar i { display:block; height:100%; background:#38bdf8; }
+        #pmr_root .pmr-err { font-size:.78rem; color:#fca5a5; background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.35); border-radius:8px; padding:8px 10px; margin-top:8px; }
+        #pmr_root .pmr-meta, #pmr_root .pmr-in { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+        #pmr_root .pmr-in { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        #pmr_root .pmr-meta small, #pmr_root .pmr-in small { display:block; font-size:.62rem; color:#94a3b8; margin-bottom:2px; }
+        #pmr_root .pmr-meta input, #pmr_root .pmr-in input, #pmr_root .pmr-t input { width:100%; box-sizing:border-box; padding:6px 7px; background:#0f172a; border:1px solid #334155; border-radius:6px; color:#f8fafc; font-size:.8rem; font-family:inherit; }
+        #pmr_root .pmr-in input { color:#7dd3fc; }
+        #pmr_root .pmr-meta b { display:block; padding:6px 0; font-size:.86rem; }
+        #pmr_root .pmr-tw { overflow-x:auto; margin-top:8px; }
+        #pmr_root .pmr-t { width:100%; border-collapse:collapse; font-size:.76rem; }
+        #pmr_root .pmr-t th { text-align:left; font-size:.62rem; color:#94a3b8; font-weight:800; padding:4px 3px; border-bottom:1px solid #334155; }
+        #pmr_root .pmr-t td { padding:4px 3px; border-bottom:1px solid #0f172a; vertical-align:top; }
+        #pmr_root .pmr-t td b { display:block; }
+        #pmr_root .pmr-t td small { display:block; font-size:.6rem; color:#94a3b8; line-height:1.3; }
+        #pmr_root .pmr-t input { width:48px; padding:4px 5px; }
+        #pmr_root .pmr-t tr.pmr-chk td:first-child { border-left:3px solid #fbbf24; padding-left:5px; }
+        #pmr_root .pmr-dim { color:#475569; }
+        #pmr_root .pmr-ok { font-size:.74rem; color:#86efac; background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.3); border-radius:8px; padding:7px 10px; margin-top:8px; line-height:1.45; }
+        #pmr_root .pmr-pl { margin-top:8px; display:grid; gap:4px; }
+        #pmr_root .pmr-pl div { display:flex; gap:8px; align-items:baseline; font-size:.76rem; line-height:1.4; }
+        #pmr_root .pmr-pl b { flex:none; min-width:84px; color:#f8fafc; font-size:.72rem; }
+        #pmr_root .pmr-pl em { font-style:normal; color:#cbd5e1; }
+        #pmr_root .pmr-saved { font-size:.72rem; color:#86efac; }
+        #pmr_root .pmr-cards { display:grid; gap:8px; margin-top:8px; }
+        #pmr_root .pmr-c { background:#0f172a; border:1px solid #334155; border-left-width:4px; border-radius:10px; padding:9px 11px; }
+        #pmr_root .pmr-ch { display:flex; gap:7px; align-items:baseline; flex-wrap:wrap; }
+        #pmr_root .pmr-ch b { font-size:.86rem; color:#f8fafc; }
+        #pmr_root .pmr-ch em { flex-basis:100%; font-style:normal; font-size:.68rem; color:#94a3b8; }
+        #pmr_root .pmr-big { font-size:1.2rem; font-weight:900; margin:4px 0 2px; font-variant-numeric:tabular-nums; }
+        #pmr_root .pmr-say { font-size:.76rem; line-height:1.5; color:#cbd5e1; }
+        #pmr_root .pmr-go { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+        #pmr_root .pmr-go button { padding:4px 10px; border-radius:999px; border:1px solid #38bdf8; background:rgba(56,189,248,.12); color:#bae6fd; font-size:.7rem; font-weight:800; cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-e5 { margin-top:10px; border:1.5px solid #6d28d9; background:rgba(109,40,217,.1); border-radius:9px; }
+        #pmr_root .pmr-e5 summary { cursor:pointer; padding:8px 10px; font-weight:800; font-size:.8rem; color:#ddd6fe; }
+        #pmr_root .pmr-e5 > div { padding:0 10px 10px; font-size:.78rem; line-height:1.6; color:#e9d5ff; }
+        #pmr_root .pmr-wi { margin-top:12px; background:#0f172a; border:1px solid #1e3a5f; border-radius:12px; padding:11px; }
+        #pmr_root .pmr-wih { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+        #pmr_root .pmr-wih b { font-size:.9rem; color:#f8fafc; }
+        #pmr_root .pmr-wih button { padding:3px 10px; border-radius:999px; border:1px solid #334155; background:#1e293b; color:#cbd5e1; font-size:.7rem; cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-wq { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; }
+        #pmr_root .pmr-wq button { padding:5px 9px; border-radius:999px; border:1px solid #38bdf8; background:rgba(56,189,248,.12); color:#bae6fd; font-size:.7rem; font-weight:800; cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-sl { margin:7px 0; }
+        #pmr_root .pmr-slh { display:flex; justify-content:space-between; font-size:.78rem; }
+        #pmr_root .pmr-slh span { color:#7dd3fc; font-weight:800; font-variant-numeric:tabular-nums; }
+        #pmr_root .pmr-sl input[type=range] { width:100%; margin:3px 0 0; }
+        #pmr_root .pmr-sl small { display:block; font-size:.66rem; color:#64748b; }
+        #pmr_root .pmr-wg { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:10px; }
+        #pmr_root .pmr-wt { border:1px solid; border-left-width:4px; border-radius:9px; padding:7px 9px; background:#111c33; }
+        #pmr_root .pmr-wl { font-size:.62rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#94a3b8; }
+        #pmr_root .pmr-wb { font-size:1.05rem; font-weight:900; font-variant-numeric:tabular-nums; margin:2px 0; }
+        #pmr_root .pmr-ws { font-size:.68rem; color:#cbd5e1; line-height:1.4; }
+        #pmr_root .pmr-wbl { margin-top:8px; border:1px solid; border-left-width:4px; border-radius:9px; padding:8px 10px; font-size:.76rem; color:#cbd5e1; line-height:1.45; }
+        #pmr_root .pmr-wbl b { color:#f8fafc; }
+        #pmr_root .pmr-fold { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.8rem; color:#86efac; background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.3); border-radius:9px; padding:8px 10px; }
+        #pmr_root .pmr-fold button, #pmr_root .pmr-how summary { cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-fold button { padding:4px 12px; border-radius:999px; border:1px solid #334155; background:#0f172a; color:#e2e8f0; font-weight:800; font-size:.72rem; }
+        #pmr_root .pmr-t .pmr-fq { color:#64748b; margin-top:1px; }
+        #pmr_root .pmr-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:4px 0 10px; }
+        #pmr_root .pmr-tabs button { padding:9px 6px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#94a3b8; font-weight:800; font-size:.84rem; cursor:pointer; font-family:inherit; }
+        #pmr_root .pmr-tabs button.on { background:rgba(245,158,11,.15); border-color:#f59e0b; color:#fcd34d; }
+        #pmr_root .pmr-line { font-size:.8rem; color:#e2e8f0; line-height:1.45; }
+        #pmr_root .pmr-how { margin-top:4px; }
+        #pmr_root .pmr-how summary { font-size:.7rem; font-weight:800; color:#7dd3fc; list-style:none; }
+        #pmr_root .pmr-how summary::-webkit-details-marker { display:none; }
+        #pmr_root .pmr-how summary::before { content:'▸ '; }
+        #pmr_root .pmr-how[open] summary::before { content:'▾ '; }
+        #pmr_root .pmr-how .pmr-say { margin-top:4px; padding:7px 9px; background:#111c33; border-radius:7px; }
+        #pmr_root .pmr-guess { display:block; width:fit-content; font-style:normal; font-weight:700; font-size:.6rem; color:#fcd34d; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.35); border-radius:999px; padding:0 6px; margin-top:2px; }
+        #pmr_root .pmr-slh span { white-space:nowrap; }
+        #pmr_root .pmr-wgo { margin-top:5px; gap:4px; }
+        #pmr_root .pmr-wgo button { padding:2px 8px; font-size:.64rem; }
+        .pmr-entry { display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:11px 14px; border-radius:12px; border:1px solid #10b981; background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(56,189,248,.10)); color:#e2e8f0; text-align:left; cursor:pointer; font-family:inherit; }
+        .pmr-entry span { font-size:1.3rem; } .pmr-entry b { font-size:.95rem; color:#f8fafc; } .pmr-entry em { flex:1; font-style:normal; font-size:.74rem; color:#a7f3d0; line-height:1.3; } .pmr-entry i { font-style:normal; font-weight:900; color:#6ee7b7; }
+        body.light-theme .pmr-entry { color:#0f172a; } body.light-theme .pmr-entry b { color:#0f172a; } body.light-theme .pmr-entry em { color:#047857; }
         /* Performance: Offline Indicator */
         .offline-indicator {
             position: fixed;
@@ -7306,7 +7394,7 @@ body.light-theme .card-header h2 .cnh-s { color: #64748b; }
             <button onclick="openDailyLog()" title="Daily Operator Log" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(16,185,129,0.15);color:#34d399;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;">📋 Daily Log</button>
             <button id="headerInstallBtn" onclick="installApp()" title="Install App" style="padding:5px 10px;border-radius:8px;border:1px solid #334155;background:rgba(59,130,246,0.15);color:#60a5fa;font-size:0.72rem;font-weight:bold;cursor:pointer;white-space:nowrap;display:none;">📲 Install</button>
             <button id="verChip" class="ver-chip" onclick="checkForUpdates()" title="Tap to check for updates">
-                <span class="vc-dot"></span><span id="verChipLabel">v11.96</span>
+                <span class="vc-dot"></span><span id="verChipLabel">v11.97</span>
             </button>
             <button id="offlineChip" class="ver-chip" onclick="offlineChipInfo()" title="Connection status" style="border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.12);color:#86efac;">
                 <span id="offlineChipDot" style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span><span id="offlineChipLabel">Online</span>
@@ -24282,7 +24370,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     </div><!-- /calcs-layout -->
     <div class="version">
         <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px;">Built by <b>Armand Frazier Sr.</b> | Houston, TX</div>
-        WW Pro-Calc v11.96 – <span id="footerCalcCount">135</span> Calculators + <span id="footerWizCount">71</span> Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
+        WW Pro-Calc v11.97 – <span id="footerCalcCount">135</span> Calculators + <span id="footerWizCount">71</span> Wizards + 9 Water Topics + <span id="footerKbCount">16</span> Knowledge Categories | Search · Filter · Favorites · Exam Mode · Trending
     </div>
 </div>
 
@@ -25219,6 +25307,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // The modal renders fresh from this array every time it opens — no stale HTML.
 
     var WN_ENTRIES = [
+        {
+            ver: 'v11.97',
+            badge: 'v11.97', badgeBg: 'linear-gradient(135deg,#10b981,#38bdf8)', badgeColor: '#0b1220',
+            title: '📄 Permit Reader',
+            desc: '• New: Wizards → 📋 Permit → Read my permit. Take a photo or load a PDF of your permit’s limits page.\n• It reads the effluent limits table (daily avg, 7-day, daily max, grab, sampling), flow and 2-hour peak, chlorine, pH and DO — then checks itself: each lb/day must equal mg/L × flow × 8.34.\n• One tap saves it all to Permit Setup, so the Dashboard and the cards check against your real limits.\n• What the plant should run at: nitrification SRT floor at your coldest water, SRT and MLSS windows, settling, chlorine contact gallons at peak, and the 75% / 90% flow rule (30 TAC §305.126).\n• 🧪 What if: slide temperature, SRT, flow and lab results; red and amber tiles carry buttons to the card that fixes them.\n• Phones: the Permit screen now has a button at the top of Wizards.',
+            action: function() { closeWhatsNew(); if (typeof switchModule === 'function') { switchModule('permit', null); setTimeout(function () { if (typeof showPermitTab === 'function') showPermitTab('setup', document.querySelectorAll('.permit-tab')[1]); }, 60); } }
+        },
         {
             ver: 'v11.96',
             badge: 'v11.96', badgeBg: 'linear-gradient(135deg,#10b981,#38bdf8)', badgeColor: '#0b1220',
@@ -64456,7 +64551,7 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // ==================== UPDATE CHECKER ====================
-    var currentVersion = 'v11.96';
+    var currentVersion = 'v11.97';
     
     // ════════════════════════════════════════════════════
     // UPDATE SYSTEM — Redesigned v9.63
@@ -65192,6 +65287,364 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
         showToast('Log cleared');
     }
 
+    // ===== v11.97 — 📄 Permit Reader (pmr-): read a TPDES permit photo or PDF → limits → plant targets =====
+    // Reads with the same photo reader as #8 (Tesseract, same addresses, so the saved copy works offline) and the app's PDF reader.
+    // Rules it quotes: 30 TAC §305.126(a) 75% / 90% of permitted flow for 3 consecutive months.
+    // Design references it repeats from other cards: TN Design Criteria Ch. 8 (aeration DO ≥ 2.0 mg/L for nitrification),
+    // #5 min SRT at 20 °C with θ = 1.072 (Metcalf & Eddy), #2 EAS band 50–150 (PA DEP Module 16), 7.14 mg alkalinity per mg NH₃-N.
+    // The 80% early-warning line and the MLSS-from-SRT scaling are app conventions.
+    (function () {
+    var TJS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', OPT = { workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js', corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int' };
+    var KEY = 'pmr_state_v1', WP = null;
+    var S = (function () { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') return s; } catch (e) {} return {}; })();
+    S.T = S.T || {};
+    var RUN = { busy: false, msg: '', pct: 0 };
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    function $(id) { return document.getElementById(id); }
+    function F(x, d) { if (x == null || !isFinite(x)) return '—'; return Number(x).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function num(v) { var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : null; }
+
+    // ---------- reading ----------
+    function tess(prog) {
+        if (WP) return WP;
+        WP = (window.Tesseract ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = TJS; s.onload = ok; s.onerror = no; document.head.appendChild(s); }))
+            .then(function () { return Tesseract.createWorker('eng', 1, Object.assign({ logger: function (m) { if (m && m.progress != null) prog(m.status, m.progress); } }, OPT)); });
+        WP.catch(function () { WP = null; }); return WP;
+    }
+    // Find the white page on a darker background, crop to it, enlarge to ~3,000 px wide, grey + stretch contrast.
+    function prep(img) {
+        var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, k = Math.min(1, 900 / Math.max(W, H));
+        var c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+        var x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+        var d = x.getImageData(0, 0, c.width, c.height).data, rows = [], cols = new Array(c.width).fill(0);
+        for (var yy = 0; yy < c.height; yy++) { var n = 0; for (var xx = 0; xx < c.width; xx++) { var i = (yy * c.width + xx) * 4, r = d[i], g = d[i + 1], b = d[i + 2]; var pg = r > 150 && g > 150 && b > 150 && Math.max(r, g, b) - Math.min(r, g, b) < 40; if (pg) { n++; cols[xx]++; } } rows.push(n / c.width); }
+        var y0 = rows.findIndex(function (f) { return f > 0.45; }), y1 = c.height - 1 - rows.slice().reverse().findIndex(function (f) { return f > 0.45; });
+        var box = { x0: 0, y0: 0, x1: W, y1: H };
+        if (y0 >= 0 && y1 - y0 > c.height * 0.15) {
+            var span = y1 - y0 + 1, x0 = cols.findIndex(function (v) { return v > span * 0.5; }), x1 = c.width - 1 - cols.slice().reverse().findIndex(function (v) { return v > span * 0.5; });
+            if (x0 < 0) { x0 = 0; x1 = c.width - 1; }
+            box = { x0: Math.max(0, x0 - 4) / k, y0: Math.max(0, y0 - 4) / k, x1: Math.min(c.width, x1 + 5) / k, y1: Math.min(c.height, y1 + 5) / k };
+        }
+        var bw = box.x1 - box.x0, bh = box.y1 - box.y0, s = Math.min(3, 3000 / bw, 12e6 / (bw * bh)); s = Math.max(1, s);
+        var o = document.createElement('canvas'); o.width = Math.round(bw * s); o.height = Math.round(bh * s);
+        var ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(img, box.x0, box.y0, bw, bh, 0, 0, o.width, o.height);
+        var id = ox.getImageData(0, 0, o.width, o.height), p = id.data, hist = new Array(256).fill(0), L = p.length / 4;
+        for (var j = 0; j < p.length; j += 4) { var v = (p[j] * 0.299 + p[j + 1] * 0.587 + p[j + 2] * 0.114) | 0; p[j] = v; hist[v]++; }
+        var lo = 0, hi = 255, acc = 0; while (acc < L * 0.02 && lo < 254) acc += hist[lo++]; acc = 0; while (acc < L * 0.02 && hi > 1) acc += hist[hi--];
+        var sc = 255 / Math.max(1, hi - lo);
+        for (j = 0; j < p.length; j += 4) { var g2 = Math.max(0, Math.min(255, (p[j] - lo) * sc)); p[j] = p[j + 1] = p[j + 2] = g2; }
+        ox.putImageData(id, 0, 0); return o;
+    }
+    function ocr(canvas) {
+        return tess(function (st, f) { RUN.msg = st === 'recognizing text' ? 'Reading the text… ' + Math.round(f * 100) + '%' : 'Getting the reader ready…'; RUN.pct = f; draw(); })
+            .then(function (w) { return w.recognize(canvas); }).then(function (r) { return r.data.text || ''; });
+    }
+    function readImage(file) {
+        return new Promise(function (ok, no) { var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = u; })
+            .then(function (im) { RUN.msg = 'Finding the page…'; draw(); return ocr(prep(im)); });
+    }
+    function readPDF(file) {
+        if (typeof pwLoadPDFJS !== 'function') return Promise.reject(new Error('no PDF reader'));
+        return Promise.all([pwLoadPDFJS(), file.arrayBuffer()]).then(function (a) {
+            var lib = a[0]; return lib.getDocument({ data: a[1] }).promise;
+        }).then(function (doc) {
+            var pages = [], n = Math.min(doc.numPages, 12), chain = Promise.resolve();
+            for (var i = 1; i <= n; i++) (function (k) { chain = chain.then(function () { return doc.getPage(k); }).then(function (pg) {
+                return pg.getTextContent().then(function (tc) {
+                    var lines = {}, out = []; tc.items.forEach(function (it) { var y = Math.round(it.transform[5] / 3); (lines[y] = lines[y] || []).push(it); });
+                    Object.keys(lines).sort(function (p, q) { return q - p; }).forEach(function (y) { out.push(lines[y].sort(function (p, q) { return p.transform[4] - q.transform[4]; }).map(function (it) { return it.str; }).join(' ')); });
+                    pages.push({ pg: pg, txt: out.join('\n') });
+                });
+            }); })(i);
+            return chain.then(function () {
+                var all = pages.map(function (p) { return p.txt; }).join('\n');
+                if (all.replace(/\s/g, '').length > 300) return all;
+                // Scanned PDF: draw each page and read it like a photo
+                RUN.msg = 'This PDF is a scan — reading it like a photo…'; draw();
+                var t = '', c2 = Promise.resolve();
+                pages.slice(0, 4).forEach(function (p) { c2 = c2.then(function () { var vp = p.pg.getViewport({ scale: 2.5 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; return p.pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { return ocr(cv); }).then(function (x) { t += x + '\n'; }); }); });
+                return c2.then(function () { return t; });
+            });
+        });
+    }
+
+    // ---------- understanding the text ----------
+    var ROWS = [
+        { key: 'flow', label: 'Flow', unit: 'MGD', re: /^\s*flow\b/i },
+        { key: 'cbod', label: 'CBOD₅', unit: 'mg/L', re: /carbonaceous\s+bio|^\s*cbod/i },
+        { key: 'bod', label: 'BOD₅', unit: 'mg/L', re: /^(?!.*carbonaceous)\s*(five-day\s+)?biochemical\s+oxygen|^\s*bod\s*5?\b/i },
+        { key: 'tss', label: 'TSS', unit: 'mg/L', re: /total\s+suspended\s+solids|^\s*tss\b/i },
+        { key: 'nh3', label: 'NH₃-N', unit: 'mg/L', re: /ammonia\s*(-|\s)?\s*nitrogen|^\s*nh3/i },
+        { key: 'tp', label: 'Total P', unit: 'mg/L', re: /total\s+phosphorus/i },
+        { key: 'ecoli', label: 'E. coli', unit: 'CFU or MPN/100 mL', re: /\be\.?\s*coli\b/i },
+        { key: 'ent', label: 'Enterococci', unit: 'CFU or MPN/100 mL', re: /enterococci/i }
+    ];
+    var TOK = /(N\s*\/\s*A|Report|\d+(?:\.\d+)?\s*\(\s*[\d,]+(?:\.\d+)?\s*\)?|\d+(?:\.\d+)?)/gi;
+    function clean(t) { return String(t || '').replace(/\r/g, '').replace(/[~—]+/g, ' ').replace(/mg\/\]|mg\/1\b|mg\/I\b/g, 'mg/l').replace(/\(Ibs\/day\)/gi, '(lbs/day)').replace(/[ \t]+/g, ' '); }
+    function parse(txt) {
+        var t = clean(txt), L = t.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), flat = L.join(' ');
+        var P = { meta: {}, rows: [], para: {}, notes: [] }, m;
+        if ((m = flat.match(/permit\s*no\.?\s*([A-Z]{2}\s?\d{6,}[\w-]*)/i))) P.meta.permit = m[1].replace(/\s/g, '');
+        if ((m = flat.match(/^\s*((?:city|town|village|county)\s+of\s+[A-Z][\w .'-]{1,30}?)\s+TPDES/i)) || (m = flat.match(/((?:[Cc]ity|[Tt]own|[Vv]illage)\s+of\s+[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/))) P.meta.facility = m[1].trim();
+        if ((m = flat.match(/[OQ0]utfall\s*(?:number|no\.?)?\s*(\d{3})/i))) P.meta.outfall = m[1];
+        if ((m = flat.match(/annual\s+average\s+flow[^.]{0,80}?not\s+exceed\s+([\d.]+)\s*million\s+gallons/i))) P.meta.flow = num(m[1]);
+        else if ((m = flat.match(/daily\s+average\s+flow[^.]{0,80}?not\s+exceed\s+([\d.]+)\s*million\s+gallons/i))) P.meta.flow = num(m[1]);
+        if ((m = flat.match(/2-hour\s+peak\)?\s*exceed\s+([\d,]+)\s*gallons\s+per\s+minute/i))) P.meta.peak = num(m[1]);
+        ROWS.forEach(function (R) {
+            var i = L.findIndex(function (s) { return R.re.test(s) && /\d|report|n\s*\/\s*a/i.test(s.replace(R.re, '').replace(/\(?5-day\)?/i, '')); });
+            if (i < 0) return;
+            var line = L[i], rest = line.replace(R.re, ' ').replace(/\(?\s*5-day\s*\)?/ig, ' ').replace(/per\s*100\s*ml/ig, ' ').replace(/\bunits?\b/ig, ' ');
+            var tail = rest + ' ' + (L[i + 1] || '');
+            var toks = (rest.match(TOK) || []).slice(0, 4);
+            var row = { key: R.key, label: R.label, unit: R.unit, line: line, cols: [], lbs: null };
+            toks.forEach(function (tk, j) { var mm = tk.match(/([\d.]+)\s*\(\s*([\d,.]+)/); if (mm) { row.cols[j] = num(mm[1]); if (j === 0) row.lbs = num(mm[2]); } else row.cols[j] = /n\s*\/\s*a/i.test(tk) ? 'N/A' : /report/i.test(tk) ? 'Report' : num(tk); });
+            var fq = tail.match(/(continuous|daily|(?:one|two|three|four|five|seven)\s*\/\s*(?:day|week|month)|once\s+per\s+week|\d\s*\/\s*week)/i), ty = tail.match(/(totalizing\s+meter|composite|grab|in\s+situ|estimate)/i);
+            row.freq = fq ? fq[1].replace(/\s+/g, '') : ''; row.type = ty ? ty[1] : '';
+            row.avg = row.cols[0]; row.wk7 = row.cols[1]; row.max = row.cols[2]; row.grab = row.cols[3];
+            row.ok = R.key === 'flow' || typeof row.avg === 'number';
+            if (row.lbs != null && typeof row.avg === 'number' && P.meta.flow) { var calc = row.avg * P.meta.flow * 8.34; row.lbOk = Math.abs(calc - row.lbs) <= Math.max(2, calc * 0.03); row.lbCalc = calc; if (!row.lbOk) row.ok = false; }
+            P.rows.push(row);
+        });
+        if ((m = flat.match(/chlorine\s+residual\s+of\s+at\s+least\s+([\d.]+)\s*mg\/l\s+after\s+a\s+detention\s+time\s+of\s+at\s+least\s+(\d+)\s*minutes/i))) P.para.cl2 = { min: num(m[1]), ct: num(m[2]), peak: /based\s+on\s+peak\s+flow/i.test(flat) };
+        if ((m = flat.match(/dechlorinate[^.]{0,80}?less\s+than\s+([\d.]+)\s*mg\/l/i))) (P.para.cl2 = P.para.cl2 || {}).dechlor = num(m[1]);
+        if ((m = flat.match(/pH\s+shall\s+not\s+be\s+less\s+than\s+([\d.]+)[^.]{0,60}?greater\s+than\s+([\d.]+)[^.]{0,80}?monitored\s+([a-z ]+?)\s+by\s+(grab|composite)/i)) || (m = flat.match(/pH\s+shall\s+not\s+be\s+less\s+than\s+([\d.]+)[^.]{0,60}?greater\s+than\s+([\d.]+)/i))) P.para.ph = { min: num(m[1]), max: num(m[2]), freq: m[3] ? m[3].trim() : '' };
+        if ((m = flat.match(/minimum\s+dissolved\s+oxygen\s+of\s+([\d.]+)\s*mg\/l(?:[^.]{0,60}?monitored\s+([a-z ]+?)\s+by\s+(grab|composite))?/i))) P.para.do = { min: num(m[1]), freq: m[2] ? m[2].trim() : '' };
+        if (/floating\s+solids|visible\s+foam/i.test(flat)) P.notes.push('No floating solids or visible foam (trace only), no visible oil.');
+        if ((m = flat.match(/samples\s+shall\s+be\s+taken\s+at\s+the\s+following\s+location\(?s?\)?:\s*([^.]{3,80})\./i))) P.notes.push('Sample point: ' + m[1].trim() + '.');
+        if (/maximum\s+2-hour\s+peak\s+flow\s+shall\s+be\s+reported\s+monthly/i.test(flat)) P.notes.push('Report the annual average flow and the maximum 2-hour peak every month.');
+        return P;
+    }
+
+    // ---------- plant targets ----------
+    function targets(P) {
+        var T = S.T, s = (typeof psLoad === 'function') ? psLoad() : {}, R = {}, by = {};
+        P.rows.forEach(function (r) { by[r.key] = r; });
+        var temp = num(T.temp) != null ? num(T.temp) : num(s.temperature), mNow = num(T.mlss) != null ? num(T.mlss) : num(s.mlss), sNow = num(T.srt) != null ? num(T.srt) : num(s.srt);
+        var m20 = num(($('srt_min20') || {}).value) || 8, band = (typeof _srtProcTarget === 'object' && _srtProcTarget) ? _srtProcTarget : null;
+        R.temp = temp; R.mNow = mNow; R.sNow = sNow; R.m20 = m20; R.band = band; R.nh3 = by.nh3; R.cbod = by.cbod || by.bod; R.tss = by.tss; R.flow = P.meta.flow; R.peak = P.meta.peak;
+        R.nit = !!(by.nh3 && typeof by.nh3.avg === 'number');
+        if (R.nit && temp != null) R.floor = temp < 20 ? m20 * Math.pow(1.072, 20 - temp) : m20;
+        if (band) { R.sLo = Math.max(band.lo, R.floor || 0); R.sHi = band.hi; R.squeeze = R.sLo > R.sHi; }
+        if (band && mNow > 0 && sNow > 0) {
+            R.mLo = Math.round(mNow * R.sLo / sNow / 50) * 50; R.mHi = Math.round(mNow * R.sHi / sNow / 50) * 50;
+            try { var o14 = (typeof c14bCalc === 'function') ? c14bCalc() : null; if (o14 && o14.ok && o14.xMax > 0) { R.cap = Math.floor(o14.xMax / 50) * 50; if (R.cap < R.mHi) R.mHi = R.cap; } } catch (e) {}
+        }
+        R.alkUse = R.nit && num(T.nh3in) > 0 ? (num(T.nh3in) - by.nh3.avg) * 7.14 : null;
+        if (P.para.cl2 && P.meta.peak && P.para.cl2.ct) R.ccGal = P.meta.peak * P.para.cl2.ct;
+        return R;
+    }
+
+    // ---------- drawing ----------
+    function step(n, t, sub) { return '<div class="pmr-sh"><span class="pmr-n">' + n + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+    function cell(v) { return v == null || v === '' ? '<span class="pmr-dim">—</span>' : typeof v === 'number' ? F(v, v % 1 ? (v < 10 ? 1 : 2) : 0) : esc(v); }
+    function draw() {
+        var root = $('pmr_root'); if (!root) return;
+        var P = S.P, h = '<div class="pmr">';
+        h += '<div class="pmr-hd"><div><b>📄 Read my permit</b><small>Photo or PDF of your TPDES permit → limits filled in → what the plant should run at</small></div></div>';
+        h += step(1, 'Load the limits page', 'Usually page 2: “Effluent Limitations and Monitoring Requirements”.');
+        h += '<div class="pmr-up"><label class="pmr-btn go">📷 Photo<input type="file" accept="image/*" capture="environment" onchange="pmr.file(this)"></label><label class="pmr-btn">📄 PDF<input type="file" accept="application/pdf" onchange="pmr.file(this)"></label>' + (P ? '<button type="button" class="pmr-btn" onclick="pmr.clear()">↺ Start over</button>' : '') + '</div>';
+        h += '<div class="pmr-tip">Lay it flat, fill the screen, no shadows — read on your phone, nothing uploaded.</div>';
+        if (RUN.busy) h += '<div class="pmr-run"><div class="pmr-bar"><i style="width:' + Math.round((RUN.pct || 0.05) * 100) + '%"></i></div>' + esc(RUN.msg || 'Working…') + '</div>';
+        if (RUN.err) h += '<div class="pmr-err">' + esc(RUN.err) + '</div>';
+        if (P) {
+            var good = P.rows.filter(function (r) { return r.ok; }).length;
+            if (S.saved && !S.edit) {
+                h += step(2, 'Check what it read') + '<div class="pmr-fold"><span>✓ ' + P.rows.filter(function (r) { return r.key !== 'flow' && typeof r.avg === 'number'; }).map(function (r) { return r.label; }).concat(P.para.cl2 ? ['chlorine'] : [], P.para.ph ? ['pH'] : [], P.para['do'] ? ['DO'] : []).join(', ') + ' saved from your ' + esc(S.src || 'file') + ' · ' + esc(S.saved) + '</span><button type="button" onclick="pmr.edit()">Edit</button></div>';
+            } else {
+            h += step(2, 'Check what it read', good + ' of ' + P.rows.length + ' table rows read cleanly' + (S.src ? ' · from ' + esc(S.src) : '') + '. Tap any number to fix it.');
+            h += '<div class="pmr-meta"><div><small>Permit</small><input value="' + esc(P.meta.permit || '') + '" oninput="pmr.meta(\'permit\',this.value)"></div><div><small>Facility</small><input value="' + esc(P.meta.facility || '') + '" oninput="pmr.meta(\'facility\',this.value)"></div><div><small>Outfall</small><input value="' + esc(P.meta.outfall || '') + '" oninput="pmr.meta(\'outfall\',this.value)"></div>' +
+                '<div><small>Annual avg flow, MGD</small><input inputmode="decimal" value="' + esc(P.meta.flow == null ? '' : P.meta.flow) + '" oninput="pmr.meta(\'flow\',this.value)"></div><div><small>2-hr peak, gpm</small><input inputmode="decimal" value="' + esc(P.meta.peak == null ? '' : P.meta.peak) + '" oninput="pmr.meta(\'peak\',this.value)"></div>' +
+                '<div><small>2-hr peak, MGD</small><b>' + (P.meta.peak ? F(P.meta.peak * 1440 / 1e6, 2) : '—') + '</b></div></div>';
+            h += '<div class="pmr-tw"><table class="pmr-t"><tr><th>Parameter</th><th>Daily avg</th><th>7-day</th><th>Daily max</th><th>Grab</th></tr>' +
+                P.rows.map(function (r, i) {
+                    var inp = function (j, v) { return r.key === 'flow' ? cell(v) : '<input inputmode="decimal" value="' + (typeof v === 'number' ? v : '') + '" placeholder="' + (v === 'N/A' ? 'N/A' : '—') + '" oninput="pmr.cell(' + i + ',' + j + ',this.value)">'; };
+                    return '<tr class="' + (r.ok ? '' : 'pmr-chk') + '"><td><b>' + r.label + '</b><small>' + esc(r.unit) + (r.lbs != null ? ' · ' + F(r.lbs) + ' lb/d ' + (r.lbOk ? '✓' : '⚠') : '') + '</small>' + (r.freq || r.type ? '<small class="pmr-fq">' + esc(r.freq) + (r.freq && r.type ? ' · ' : '') + esc(r.type.toLowerCase()) + '</small>' : '') + '</td><td>' + inp(0, r.avg) + '</td><td>' + inp(1, r.wk7) + '</td><td>' + inp(2, r.max) + '</td><td>' + inp(3, r.grab) + '</td></tr>';
+                }).join('') + '</table></div>';
+            var lbRows = P.rows.filter(function (r) { return r.lbs != null; });
+            if (lbRows.length) h += '<div class="pmr-ok">' + (lbRows.every(function (r) { return r.lbOk; }) ? '✓ Cross-check passed: every lb/day number equals mg/L × ' + F(P.meta.flow, 2) + ' MGD × 8.34, so the reader got those rows right.' : '⚠ A lb/day number doesn’t match mg/L × flow × 8.34. Check the rows marked ⚠ against the page.') + '</div>';
+            var pa = P.para, lst = [];
+            if (pa.cl2) lst.push(['🧪', 'Chlorine', 'At least <b>' + cell(pa.cl2.min) + ' mg/L</b> after <b>' + cell(pa.cl2.ct) + ' min</b>' + (pa.cl2.peak ? ' at peak flow' : '') + (pa.cl2.dechlor != null ? '; dechlorinate to under <b>' + cell(pa.cl2.dechlor) + ' mg/L</b>' : '') + '.']);
+            if (pa.ph) lst.push(['⚗️', 'pH', '<b>' + cell(pa.ph.min) + ' – ' + cell(pa.ph.max) + '</b> SU' + (pa.ph.freq ? ', ' + esc(pa.ph.freq) : '') + '.']);
+            if (pa.do) lst.push(['🫧', 'Effluent DO', 'At least <b>' + cell(pa.do.min) + ' mg/L</b>' + (pa.do.freq ? ', ' + esc(pa.do.freq) : '') + '.']);
+            if (P.notes.length) lst.push(['📌', 'Notes', P.notes.map(esc).join('<br>')]);
+            h += '<div class="pmr-pl">' + lst.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b><em>' + x[2] + '</em></div>'; }).join('') + '</div>';
+            h += '<div class="pmr-up"><button type="button" class="pmr-btn go" onclick="pmr.save()">✓ Save to Permit Setup</button><span class="pmr-saved">The Dashboard and every card will check against these limits.</span></div>';
+            }
+            h += targetsHTML(P);
+        }
+        h += '<details class="pmr-e5"><summary>🧒 ELI10 · what this does</summary><div>Your permit is the <b>finish line</b>: what the water leaving the plant must meet, like CBOD 5 mg/L and ammonia 2 mg/L. It doesn’t tell you how to run the race — MLSS, SRT, DO. This reads the finish line off your page, checks its own work (the lb/day numbers must equal mg/L × flow × 8.34), saves the limits, and then works backward: <b>to stay under 2 mg/L ammonia all winter, the bugs that eat ammonia need about this many days and this much air</b>. Each line tells you which card to use to hit it.</div></details>';
+        h += '</div>'; root.innerHTML = h;
+    }
+    function targetsHTML(P) {
+        var R = targets(P), T = S.T, tab = S.tab === 'wi' ? 'wi' : 'tg', h = step(3, 'What the plant should run at', 'Worked backward from the limits. Blue numbers come from your Plant Snapshot — change them to try.');
+        h += '<div class="pmr-tabs"><button type="button" class="' + (tab === 'tg' ? 'on' : '') + '" onclick="pmr.tab(\'tg\')">🎯 Targets</button><button type="button" class="' + (tab === 'wi' ? 'on' : '') + '" onclick="pmr.tab(\'wi\')">🧪 What if</button></div>';
+        if (tab === 'tg') {
+        h += '<div class="pmr-in"><div><small>Coldest water, °C</small><input inputmode="decimal" value="' + esc(R.temp == null ? '' : R.temp) + '" oninput="pmr.t(\'temp\',this.value)"></div><div><small>MLSS now, mg/L</small><input inputmode="decimal" value="' + esc(R.mNow == null ? '' : R.mNow) + '" oninput="pmr.t(\'mlss\',this.value)"></div><div><small>SRT now, days</small><input inputmode="decimal" value="' + esc(R.sNow == null ? '' : R.sNow) + '" oninput="pmr.t(\'srt\',this.value)"></div><div><small>Influent NH₃-N, mg/L</small><input inputmode="decimal" placeholder="opt" value="' + esc(T.nh3in || '') + '" oninput="pmr.t(\'nh3in\',this.value)"></div></div>';
+        var C = [];
+        if (R.nit) {
+            C.push({ ic: '🦠', h: 'Nitrify all year', why: 'NH₃-N ' + cell(R.nh3.avg) + ' mg/L daily avg' + (R.nh3.max != null ? ', ' + cell(R.nh3.max) + ' daily max' : ''),
+                big: R.floor != null ? 'SRT ≥ ' + F(R.floor, 1) + ' d' : 'Add coldest water °C', c: '#4ade80',
+                line: R.floor != null ? 'The bugs that eat ammonia need at least this long at your coldest water' + (R.sNow > 0 ? ' — you run ' + F(R.sNow, 1) + ' d.' : '.') : 'Enter your coldest water temperature.', say: R.floor != null ? 'The bugs that remove ammonia grow slowly, and slower in cold water. #5’s minimum ' + F(R.m20, 0) + ' days at 20 °C × 1.072^(20 − ' + F(R.temp, 1) + ') = <b>' + F(R.floor, 1) + ' days</b> at your coldest water. Keep aeration DO at 2.0 mg/L or more (TN Design Criteria Ch. 8).' + (R.alkUse != null ? ' Nitrifying ' + F(num(T.nh3in) - R.nh3.avg, 1) + ' mg/L of ammonia uses about <b>' + F(R.alkUse) + ' mg/L of alkalinity</b> (7.14 per mg) — check #99 so pH stays in the permit range.' : ' Add influent NH₃-N to see how much alkalinity nitrification uses.') : 'Enter your coldest water temperature to size the SRT.', go: [5, 99] });
+        }
+        if (R.band) C.push({ ic: '📅', h: 'SRT window', why: (R.band.name || 'Your process') + ' band ' + R.band.lo + '–' + R.band.hi + ' d' + (R.floor != null ? ', nitrification floor ' + F(R.floor, 1) + ' d' : ''),
+            big: R.squeeze ? 'Floor is over the band' : F(R.sLo, 1) + ' – ' + F(R.sHi, 0) + ' d', c: R.squeeze ? '#f87171' : '#4ade80', line: R.squeeze ? 'Cold water pushes the ammonia floor past the band — run long.' : R.sNow > 0 ? 'Today ' + F(R.sNow, 1) + ' d — ' + (R.sNow < R.sLo ? 'too short, waste less.' : R.sNow > R.sHi ? 'too long, waste more.' : 'inside.') : 'Add today’s SRT to compare.',
+            say: R.squeeze ? 'In cold water the ammonia floor (' + F(R.floor, 1) + ' d) is longer than the band’s top. Run at the long end and watch effluent ammonia closely.' : 'Low end = the longer of the band’s low end and the ammonia floor. ' + (R.sNow > 0 ? 'Today ' + F(R.sNow, 1) + ' d is <b>' + (R.sNow < R.sLo ? 'too short — waste less' : R.sNow > R.sHi ? 'too long — waste more' : 'inside') + '</b>.' : 'Add today’s SRT to compare.'), go: [5, 8] });
+        if (R.mLo != null) C.push({ ic: '🟤', h: 'MLSS window', why: 'Same solids growth as today, scaled to the SRT window' + (R.cap != null ? '; capped by #14 clarifier loading' : ''),
+            big: F(R.mLo) + ' – ' + F(R.mHi) + ' mg/L', c: R.mNow >= R.mLo && R.mNow <= R.mHi ? '#4ade80' : '#fbbf24', line: 'Today ' + F(R.mNow) + ' — ' + (R.mNow < R.mLo ? 'low.' : R.mNow > R.mHi ? 'high.' : 'inside.'),
+            say: 'MLSS × SRT window ÷ SRT now: ' + F(R.mNow) + ' × ' + F(R.sLo, 1) + ' ÷ ' + F(R.sNow, 1) + ' = ' + F(R.mLo) + ', and × ' + F(R.sHi, 0) + ' ÷ ' + F(R.sNow, 1) + ' = ' + F(Math.round(R.mNow * R.sHi / R.sNow / 50) * 50) + (R.cap != null && R.cap === R.mHi ? ', cut to <b>' + F(R.cap) + '</b> so the clarifiers can carry it at peak (#14)' : '') + '. Today ' + F(R.mNow) + ' is <b>' + (R.mNow < R.mLo ? 'low' : R.mNow > R.mHi ? 'high' : 'inside') + '</b>. (App convention: assumes today’s food and wasting pattern; #10 plans the change.)', go: [10, 14] });
+        if (R.cbod) C.push({ ic: '🍔', h: 'Food to bugs', why: R.cbod.label + ' ' + cell(R.cbod.avg) + ' mg/L daily avg', big: 'F/M in your band', c: '#38bdf8', line: 'Fully treated water: keep F/M inside your process band.', say: 'A low CBOD limit means fully treated water: keep F/M inside the band for your process (#4 shows it) and the SRT window above.', go: [4] });
+        if (R.tss) C.push({ ic: '🌫', h: 'Clear effluent', why: 'TSS ' + cell(R.tss.avg) + ' mg/L daily avg' + (R.tss.max != null ? ', ' + cell(R.tss.max) + ' daily max' : ''), big: 'SVI 50–150 · low blanket', c: '#38bdf8', line: 'Good settling and a clarifier that isn’t overloaded.', say: 'Solids leave over the weir when the sludge settles poorly or the clarifier is overloaded. Keep SVI in #2’s EAS band (50–150, PA DEP Module 16), solids loading under #14’s band, and the blanket low (#128).', go: [2, 14, 128] });
+        if (R.ccGal) C.push({ ic: '🧪', h: 'Chlorine contact', why: cell(P.para.cl2.min) + ' mg/L after ' + cell(P.para.cl2.ct) + ' min at the ' + F(R.peak) + ' gpm peak', big: '≥ ' + F(R.ccGal) + ' gal', c: '#38bdf8', line: 'Contact basin needed at the permitted peak.', say: F(R.peak) + ' gpm × ' + cell(P.para.cl2.ct) + ' min = <b>' + F(R.ccGal) + ' gallons</b> of contact basin needed at the permitted peak. #6 checks your basin against it. Dechlorinate to under ' + cell(P.para.cl2.dechlor) + ' mg/L before the outfall.', go: [6] });
+        if (P.para.do) C.push({ ic: '🫧', h: 'Effluent DO', why: 'At least ' + cell(P.para.do.min) + ' mg/L at the outfall', big: '≥ ' + cell(P.para.do.min) + ' mg/L', c: '#38bdf8', line: 'At the outfall, after dechlorination.', say: 'This is the water leaving the plant, not the basin. Dechlorination can pull DO down; post-aeration or a cascade brings it back.', go: [] });
+        if (R.flow) C.push({ ic: '📈', h: 'Flow vs. permit', why: F(R.flow, 2) + ' MGD annual average', big: '75% = ' + F(R.flow * 0.75, 3) + ' · 90% = ' + F(R.flow * 0.9, 3), c: '#a78bfa', line: 'Plan at 75%, get authorization to build at 90% (3 months in a row).', say: '30 TAC §305.126(a): at 75% of permitted flow for 3 months in a row, start engineering and financial planning; at 90% for 3 months, get authorization to start building. Plant Snapshot tracks your flow against it.', go: [] });
+        var warn = P.rows.filter(function (r) { return typeof r.avg === 'number' && r.key !== 'flow' && r.key !== 'ecoli' && r.key !== 'ent'; });
+        if (warn.length) C.push({ ic: '🚦', h: 'Early-warning lines', why: '80% of each daily average (app convention)', big: warn.map(function (r) { return r.label + ' ' + F(r.avg * 0.8, r.avg * 0.8 % 1 ? 1 : 0); }).join(' · '), c: '#fbbf24', line: 'Above these, check the cards before the monthly average gets close.', say: 'A lab result above these isn’t a violation yet — it’s your cue to look at the cards above before the monthly average gets close.', go: [] });
+        h += '<div class="pmr-cards">' + C.map(function (c) {
+            return '<div class="pmr-c" style="border-left-color:' + c.c + '"><div class="pmr-ch"><span>' + c.ic + '</span><b>' + c.h + '</b><em>' + c.why + '</em></div><div class="pmr-big" style="color:' + c.c + '">' + c.big + '</div>' + (c.line ? '<div class="pmr-line">' + c.line + '</div>' : '') + '<details class="pmr-how"><summary>How</summary><div class="pmr-say">' + c.say + '</div></details>' +
+                (c.go && c.go.length ? '<div class="pmr-go">' + c.go.map(function (n) { return '<button type="button" onclick="pmr.go(' + n + ')">#' + n + ' →</button>'; }).join('') + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+        }
+        var sched = P.rows.filter(function (r) { return r.freq; }).map(function (r) { return r.label + ': ' + r.freq + ' ' + r.type.toLowerCase(); });
+        if (P.para.cl2) sched.push('Chlorine: daily grab, before and after dechlorination');
+        if (P.para.ph && P.para.ph.freq) sched.push('pH: ' + P.para.ph.freq + ' grab'); if (P.para.do && P.para.do.freq) sched.push('DO: ' + P.para.do.freq + ' grab');
+        if (tab === 'wi') h += wiHTML(P, R);
+        if (sched.length) h += '<details class="pmr-e5"><summary>🗓 Sampling the permit asks for</summary><div>' + sched.map(esc).join('<br>') + '</div></details>';
+        return h;
+    }
+
+    // ---------- 🧪 What if (sandbox: nothing here is saved or changes the permit) ----------
+    var WI = null;
+    function wiBase(P, R) {
+        var by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
+        var s = (typeof psLoad === 'function') ? psLoad() : {};
+        var lim = function (k) { return by[k] && typeof by[k].avg === 'number' ? by[k].avg : null; };
+        return {
+            temp: R.temp != null ? R.temp : 15,
+            flow: num(s.flow) || (P.meta.flow ? Math.round(P.meta.flow * 0.6 * 100) / 100 : 1),
+            srt: R.sNow > 0 ? R.sNow : (R.band ? (R.band.lo + R.band.hi) / 2 : 20),
+            peak: P.meta.peak || 0,
+            cc: num(S.T.cc) || 0,
+            nh3: lim('nh3') != null ? Math.round(lim('nh3') * 0.5 * 10) / 10 : null,
+            cbod: lim('cbod') != null ? Math.round(lim('cbod') * 0.5 * 10) / 10 : (lim('bod') != null ? Math.round(lim('bod') * 0.5 * 10) / 10 : null),
+            tss: lim('tss') != null ? Math.round(lim('tss') * 0.5 * 10) / 10 : null,
+            _g: { temp: R.temp == null, flow: !num(s.flow), srt: !(R.sNow > 0), nh3: true, cbod: true, tss: true }
+        };
+    }
+    function wiSl(k, lab, v, mi, ma, st, unit, help, guess) {
+        return '<div class="pmr-sl"><div class="pmr-slh"><b>' + lab + (guess ? ' <em class="pmr-guess" id="pmr_wg_' + k + '">starting guess — slide to your number</em>' : '') + '</b><span id="pmr_wv_' + k + '">' + F(v, st < 1 ? (st < 0.1 ? 2 : 1) : 0) + ' ' + unit + '</span></div>' +
+            '<input type="range" min="' + mi + '" max="' + ma + '" step="' + st + '" value="' + v + '" oninput="pmr.wi(\'' + k + '\',this.value,\'' + unit + '\',' + (st < 1 ? (st < 0.1 ? 2 : 1) : 0) + ')" aria-label="' + lab + '"><small>' + help + '</small></div>';
+    }
+    function wiHTML(P, R) {
+        var B = wiBase(P, R); WI = WI || {}; var w = {}; Object.keys(B).forEach(function (k) { w[k] = WI[k] != null ? WI[k] : B[k]; });
+        var g = function (k) { return B._g[k] && WI[k] == null; };
+        var h = '<div class="pmr-wi"><div class="pmr-wih"><b>🧪 What if</b><button type="button" onclick="pmr.wiReset()">reset</button></div>' +
+            '<div class="pmr-tip" style="margin-bottom:6px">Slide anything and watch the results below. Nothing here is saved or changes your permit or cards.</div>' +
+            '<div class="pmr-wq"><button type="button" onclick="pmr.wiPre(\'cold\')">❄ Cold snap 12 °C</button><button type="button" onclick="pmr.wiPre(\'storm\')">🌧 Flow at permit</button><button type="button" onclick="pmr.wiPre(\'young\')">⬇ SRT −30%</button><button type="button" onclick="pmr.wiPre(\'upset\')">⚠ Ammonia upset</button></div>';
+        h += wiSl('temp', 'Coldest water', w.temp, 8, 32, 0.5, '°C', 'Colder water slows the bugs that eat ammonia, so they need a longer SRT.', g('temp'));
+        h += wiSl('srt', 'SRT you run', w.srt, 3, 45, 0.5, 'd', 'Waste less → longer SRT → more MLSS. Waste more → shorter.', g('srt'));
+        if (P.meta.flow) h += wiSl('flow', 'Flow', w.flow, Math.round(P.meta.flow * 0.2 * 100) / 100, Math.round(P.meta.flow * 1.3 * 100) / 100, 0.01, 'MGD', 'Higher flow carries more pounds out at the same mg/L.', g('flow'));
+        if (w.nh3 != null) h += wiSl('nh3', 'Effluent NH₃-N', w.nh3, 0, Math.max(15, w.nh3 * 2), 0.1, 'mg/L', 'Slide to a lab result.', g('nh3'));
+        if (w.cbod != null) h += wiSl('cbod', 'Effluent CBOD₅', w.cbod, 0, 30, 0.5, 'mg/L', 'Slide to a lab result.', g('cbod'));
+        if (w.tss != null) h += wiSl('tss', 'Effluent TSS', w.tss, 0, 60, 0.5, 'mg/L', 'Slide to a lab result.', g('tss'));
+        if (P.meta.peak && P.para.cl2) h += wiSl('peak', '2-hr peak', w.peak, Math.round(P.meta.peak * 0.3), Math.round(P.meta.peak * 1.3), 10, 'gpm', 'Contact time gets shorter as the peak rises.') +
+            '<div class="pmr-in" style="grid-template-columns:1fr"><div><small>Your chlorine contact basin, gallons (optional)</small><input inputmode="decimal" placeholder="e.g. 160000" value="' + esc(S.T.cc || '') + '" oninput="pmr.wiCc(this.value)"></div></div>';
+        h += '<div id="pmr_wio">' + wiOut(P, R, w) + '</div></div>';
+        return h;
+    }
+    function wiOut(P, R, w) {
+        var by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
+        var G = '#4ade80', A = '#fbbf24', Rd = '#f87171', T = [];
+        // Red and amber tiles carry the card(s) that fix them
+        var GO = { 'Ammonia floor': [5, 8], 'SRT band': [5, 8], 'MLSS at that SRT': [10, 14], 'NH₃-N': [5, 99], 'CBOD₅': [4, 5], 'TSS': [2, 14, 128], 'Chlorine contact': [6] };
+        var tile = function (ic, lab, big, sub, c) { var go = (c === A || c === Rd) && GO[lab] ? '<div class="pmr-go pmr-wgo">' + GO[lab].map(function (n) { return '<button type="button" onclick="pmr.go(' + n + ')">#' + n + ' →</button>'; }).join('') + '</div>' : ''; return '<div class="pmr-wt" style="border-color:' + c + '"><div class="pmr-wl">' + ic + ' ' + lab + '</div><div class="pmr-wb" style="color:' + c + '">' + big + '</div><div class="pmr-ws">' + sub + '</div>' + go + '</div>'; };
+        // Nitrification floor vs the SRT you run
+        if (R.nit) {
+            var fl = w.temp < 20 ? R.m20 * Math.pow(1.072, 20 - w.temp) : R.m20, ok = w.srt >= fl, near = ok && w.srt < fl * 1.2;
+            T.push(tile('🦠', 'Ammonia floor', F(fl, 1) + ' d', 'You run ' + F(w.srt, 1) + ' d: ' + (ok ? (near ? 'just enough — little cushion' : 'enough to nitrify') : '<b>too short — ammonia can rise</b>'), ok ? (near ? A : G) : Rd));
+        }
+        if (R.band) { var inB = w.srt >= R.band.lo && w.srt <= R.band.hi; T.push(tile('📅', 'SRT band', F(R.band.lo) + '–' + F(R.band.hi) + ' d', F(w.srt, 1) + ' d is ' + (inB ? 'inside' : w.srt < R.band.lo ? 'below — waste less' : 'above — waste more'), inB ? G : A)); }
+        if (R.mNow > 0 && R.sNow > 0) {
+            var mm = Math.round(R.mNow * w.srt / R.sNow / 10) * 10, cap = R.cap, over = cap != null && mm > cap;
+            T.push(tile('🟤', 'MLSS at that SRT', F(mm) + ' mg/L', (over ? '<b>Over the #14 clarifier cap ' + F(cap) + '</b>' : 'Today ' + F(R.mNow) + ' at ' + F(R.sNow, 1) + ' d') + ' (app convention: same growth as today)', over ? Rd : G));
+        }
+        if (P.meta.flow) {
+            var pc = w.flow / P.meta.flow;
+            T.push(tile('📈', 'Flow vs permit', F(pc * 100) + '%', F(w.flow, 2) + ' of ' + F(P.meta.flow, 2) + ' MGD' + (pc >= 0.9 ? ' — <b>90%: authorization to build</b> if it holds 3 months' : pc >= 0.75 ? ' — <b>75%: start planning</b> if it holds 3 months' : ''), pc >= 0.9 ? Rd : pc >= 0.75 ? A : G));
+        }
+        [['nh3', 'NH₃-N', '⚗️'], ['cbod', 'CBOD₅', '🍔'], ['tss', 'TSS', '🌫']].forEach(function (x) {
+            var r = by[x[0]] || (x[0] === 'cbod' ? by.bod : null), v = w[x[0]]; if (!r || v == null || typeof r.avg !== 'number') return;
+            var lb = v * w.flow * 8.34, lbLim = r.lbs, p = v / r.avg, c = p > 1 || (lbLim && lb > lbLim) ? Rd : p >= 0.8 ? A : G;
+            var parts = [F(p * 100) + '% of the ' + F(r.avg, r.avg % 1 ? 1 : 0) + ' mg/L daily avg'];
+            if (lbLim) parts.push(F(v, 1) + ' × ' + F(w.flow, 2) + ' × 8.34 = <b>' + F(lb) + ' lb/d</b> of ' + F(lbLim) + ' allowed');
+            if (r.max != null && v > r.max) parts.push('<b>over the ' + F(r.max) + ' daily max</b>');
+            T.push(tile(x[2], x[1], F(v, 1) + ' mg/L', parts.join(' · ') + (c === A ? ' · past the 80% early-warning line' : ''), c));
+        });
+        if (P.para.cl2 && w.peak > 0) {
+            var need = w.peak * P.para.cl2.ct, gal = num(S.T.cc), mins = gal ? gal / w.peak : null;
+            T.push(tile('🧪', 'Chlorine contact', mins != null ? F(mins, 1) + ' min' : '≥ ' + F(need) + ' gal', mins != null ? 'at ' + F(w.peak) + ' gpm in ' + F(gal) + ' gal — permit needs ' + F(P.para.cl2.ct) + ' min' : 'needed at ' + F(w.peak) + ' gpm for ' + F(P.para.cl2.ct) + ' min. Enter your basin size above to see minutes.', mins == null ? '#38bdf8' : mins >= P.para.cl2.ct ? G : Rd));
+        }
+        var worst = T.some(function (t) { return t.indexOf(Rd) > 0; }) ? Rd : T.some(function (t) { return t.indexOf(A) > 0; }) ? A : G;
+        return '<div class="pmr-wg">' + T.join('') + '</div><div class="pmr-wbl" style="border-color:' + worst + '"><b>' + (worst === G ? 'All inside the permit and its targets.' : worst === A ? 'Inside the permit, but close on the amber tiles.' : 'A red tile would put you over a limit or under a target.') + '</b>' + (worst === G ? '' : ' Tap the card button on a red or amber tile to go fix it.') + '</div>';
+    }
+
+    // ---------- actions ----------
+    window.pmr = {
+        file: function (inp) {
+            var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+            RUN = { busy: true, msg: 'Opening ' + f.name + '…', pct: 0.02 }; draw();
+            var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+            (isPdf ? readPDF(f) : readImage(f)).then(function (txt) {
+                var P = parse(txt); RUN.busy = false;
+                if (!P.rows.length && !P.meta.flow) { RUN.err = 'Couldn’t find an effluent limits table. Try the page titled “Effluent Limitations and Monitoring Requirements”, flat and well lit.'; S.P = null; }
+                else { RUN.err = ''; S.P = P; S.src = isPdf ? 'PDF' : 'photo'; S.saved = ''; S.raw = txt.slice(0, 6000); }
+                save(); draw();
+            }).catch(function (e) { RUN = { busy: false, err: /offline/i.test(String(e)) ? 'The reader needs signal the first time. Connect and try again.' : 'Couldn’t read that file (' + (e && e.message ? e.message : e) + ').' }; draw(); });
+        },
+        meta: function (k, v) { if (!S.P) return; S.P.meta[k] = (k === 'flow' || k === 'peak') ? num(v) : v; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 600); },
+        cell: function (i, j, v) { var r = S.P && S.P.rows[i]; if (!r) return; var x = num(v); r.cols[j] = x; r[['avg', 'wk7', 'max', 'grab'][j]] = x; if (j === 0) r.ok = x != null; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 600); },
+        t: function (k, v) { S.T[k] = v; save(); clearTimeout(window.pmr._t); window.pmr._t = setTimeout(draw, 500); },
+        clear: function () { S.P = null; S.saved = ''; RUN = { busy: false }; save(); draw(); },
+        go: function (n) { try { switchModule('calcs', null); } catch (e) {} setTimeout(function () { if (typeof calcIndexJump === 'function') calcIndexJump(n); }, 120); },
+        save: function () {
+            var P = S.P; if (!P) return;
+            var by = {}; P.rows.forEach(function (r) { by[r.key] = r; });
+            var p = (typeof loadPermitProfile === 'function' && loadPermitProfile()) || { limits: {} }; p.limits = p.limits || {};
+            if (P.meta.permit) p.permitNum = P.meta.permit + (P.meta.outfall ? '-' + P.meta.outfall : '');
+            if (P.meta.facility) p.facility = P.meta.facility; if (P.meta.flow) p.flowLimit = P.meta.flow;
+            ['cbod', 'bod', 'tss', 'nh3', 'tp', 'ecoli'].forEach(function (k) { var r = by[k]; if (r && (typeof r.avg === 'number' || typeof r.max === 'number')) p.limits[k] = { avg: typeof r.avg === 'number' ? r.avg : null, max: typeof r.max === 'number' ? r.max : null }; });
+            if (P.para.do && P.para.do.min != null) p.limits['do'] = { avg: P.para.do.min, max: null };
+            if (P.para.ph) { if (P.para.ph.min != null) p.limits.ph_min = { avg: P.para.ph.min, max: null }; if (P.para.ph.max != null) p.limits.ph_max = { avg: null, max: P.para.ph.max }; }
+            if (P.para.cl2 && P.para.cl2.min != null) p.limits.cl2 = { avg: P.para.cl2.min, max: null };
+            p.read = { at: new Date().toISOString(), src: S.src, outfall: P.meta.outfall || '', peakGpm: P.meta.peak || null, cl2: P.para.cl2 || null, rows: P.rows.map(function (r) { return { key: r.key, avg: r.avg, wk7: r.wk7, max: r.max, grab: r.grab, lbs: r.lbs, freq: r.freq, type: r.type }; }) };
+            p.savedAt = new Date().toISOString();
+            try { localStorage.setItem('ww_permit_profile_v2', JSON.stringify(p)); } catch (e) {}
+            try { if (typeof buildPermitSetupTable === 'function') buildPermitSetupTable(); if (typeof updatePermitBadge === 'function') updatePermitBadge(p); } catch (e) {}
+            S.saved = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); S.edit = false; save(); draw();
+            if (typeof showToast === 'function') showToast('✅ Permit limits saved from your ' + (S.src || 'file'));
+        },
+        wi: function (k, v, unit, d) {
+            WI = WI || {}; WI[k] = num(v); var e = $('pmr_wv_' + k); if (e) e.textContent = F(num(v), d) + ' ' + unit;
+            var gt = $('pmr_wg_' + k); if (gt) gt.remove();
+            var P = S.P, o = $('pmr_wio'); if (!P || !o) return; var R = targets(P), B = wiBase(P, R), w = {}; Object.keys(B).forEach(function (k2) { w[k2] = WI[k2] != null ? WI[k2] : B[k2]; }); o.innerHTML = wiOut(P, R, w);
+        },
+        wiReset: function () { WI = null; draw(); },
+        tab: function (t) { S.tab = t; save(); draw(); var el = document.querySelector('#pmr_root .pmr-tabs'); if (el) el.scrollIntoView({ block: 'start' }); },
+        edit: function () { S.edit = true; draw(); },
+        wiCc: function (v) { S.T.cc = v; save(); window.pmr.wi('cc', v, 'gal', 0); },
+        wiPre: function (k) {
+            var P = S.P; if (!P) return; var R = targets(P), B = wiBase(P, R); WI = {};
+            if (k === 'cold') WI.temp = 12; if (k === 'storm' && P.meta.flow) WI.flow = P.meta.flow;
+            if (k === 'young') WI.srt = Math.round(B.srt * 0.7 * 2) / 2;
+            if (k === 'upset' && B.nh3 != null) { var r = P.rows.filter(function (x) { return x.key === 'nh3'; })[0]; WI.nh3 = r && typeof r.avg === 'number' ? Math.round(r.avg * 1.5 * 10) / 10 : B.nh3; }
+            S.tab = 'wi'; save(); draw(); var el = document.querySelector('#pmr_root .pmr-wi'); if (el) el.scrollIntoView({ block: 'start' });
+        },
+        draw: draw, parse: parse
+    };
+    function init() { draw(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
+    })();
+    // ===== end Permit Reader (pmr-) =====
     function showPermitTab(tab, btn) {
         document.querySelectorAll('.permit-tab').forEach(function(t) {
             t.style.borderBottomColor = 'transparent';
@@ -67144,13 +67597,13 @@ textarea.pax-notes{width:100%;min-height:60px;background:#0f172a;border:1px soli
     // string), which avoids the 404.
     // ═══════════════════════════════════════════════════════════════
     (function() {
-        var NUKE_KEY = 'sw_nuke_v1196_done';
+        var NUKE_KEY = 'sw_nuke_v1197_done';
         if (localStorage.getItem(NUKE_KEY)) return; // already ran
         if (!('serviceWorker' in navigator) || !('caches' in window)) return;
         // Mark done FIRST to prevent reload loop
         localStorage.setItem(NUKE_KEY, '1');
         // Clear older nuke keys
-        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done','sw_nuke_v1182_done','sw_nuke_v1183_done','sw_nuke_v1184_done','sw_nuke_v1185_done','sw_nuke_v1186_done','sw_nuke_v1187_done','sw_nuke_v1188_done','sw_nuke_v1189_done','sw_nuke_v1190_done','sw_nuke_v1191_done','sw_nuke_v1192_done','sw_nuke_v1193_done','sw_nuke_v1194_done','sw_nuke_v1195_done'].forEach(function(k){
+        ['sw_nuke_v974_done','sw_nuke_v10106_done','sw_nuke_v10107_done','sw_nuke_v10108_done','sw_nuke_v101033_done','sw_nuke_v101035_done','sw_nuke_v1035_done','sw_nuke_v1036_done','sw_nuke_v1037_done','sw_nuke_v1038_done','sw_nuke_v1039_done','sw_nuke_v1040_done','sw_nuke_v1041_done','sw_nuke_v1042_done','sw_nuke_v1043_done','sw_nuke_v1044_done','sw_nuke_v1045_done','sw_nuke_v1046_done','sw_nuke_v1047_done','sw_nuke_v1048_done','sw_nuke_v1049_done','sw_nuke_v1050_done','sw_nuke_v1051_done','sw_nuke_v1052_done','sw_nuke_v1053_done','sw_nuke_v1054_done','sw_nuke_v1055_done','sw_nuke_v1056_done','sw_nuke_v1057_done','sw_nuke_v1058_done','sw_nuke_v1059_done','sw_nuke_v1060_done','sw_nuke_v1061_done','sw_nuke_v1062_done','sw_nuke_v1063_done','sw_nuke_v1064_done','sw_nuke_v1065_done','sw_nuke_v1066_done','sw_nuke_v1067_done','sw_nuke_v1068_done','sw_nuke_v1069_done','sw_nuke_v1070_done','sw_nuke_v1071_done','sw_nuke_v1072_done','sw_nuke_v1073_done','sw_nuke_v1074_done','sw_nuke_v1075_done','sw_nuke_v1076_done','sw_nuke_v1077_done','sw_nuke_v1078_done','sw_nuke_v1079_done','sw_nuke_v1080_done','sw_nuke_v1081_done','sw_nuke_v1082_done','sw_nuke_v1083_done','sw_nuke_v1084_done','sw_nuke_v1085_done','sw_nuke_v1086_done','sw_nuke_v1087_done','sw_nuke_v1088_done','sw_nuke_v1089_done','sw_nuke_v1090_done','sw_nuke_v1091_done','sw_nuke_v1092_done','sw_nuke_v1093_done','sw_nuke_v1094_done','sw_nuke_v1095_done','sw_nuke_v1096_done','sw_nuke_v1097_done','sw_nuke_v1098_done','sw_nuke_v1099_done','sw_nuke_v1100_done','sw_nuke_v1101_done','sw_nuke_v1102_done','sw_nuke_v1103_done','sw_nuke_v1104_done','sw_nuke_v1105_done','sw_nuke_v1106_done','sw_nuke_v1107_done','sw_nuke_v1108_done','sw_nuke_v1109_done','sw_nuke_v1110_done','sw_nuke_v1111_done','sw_nuke_v1112_done','sw_nuke_v1113_done','sw_nuke_v1114_done','sw_nuke_v1115_done','sw_nuke_v1116_done','sw_nuke_v1117_done','sw_nuke_v1118_done','sw_nuke_v1119_done','sw_nuke_v1120_done','sw_nuke_v1121_done','sw_nuke_v1122_done','sw_nuke_v1123_done','sw_nuke_v1124_done','sw_nuke_v1125_done','sw_nuke_v1126_done','sw_nuke_v1127_done','sw_nuke_v1128_done','sw_nuke_v1129_done','sw_nuke_v1130_done','sw_nuke_v1131_done','sw_nuke_v1132_done','sw_nuke_v1133_done','sw_nuke_v1134_done','sw_nuke_v1135_done','sw_nuke_v1136_done','sw_nuke_v1137_done','sw_nuke_v1138_done','sw_nuke_v1139_done','sw_nuke_v1140_done','sw_nuke_v1141_done','sw_nuke_v1142_done','sw_nuke_v1143_done','sw_nuke_v1144_done','sw_nuke_v1145_done','sw_nuke_v1146_done','sw_nuke_v1147_done','sw_nuke_v1148_done','sw_nuke_v1149_done','sw_nuke_v1150_done','sw_nuke_v1151_done','sw_nuke_v1152_done','sw_nuke_v1153_done','sw_nuke_v1154_done','sw_nuke_v1155_done','sw_nuke_v1156_done','sw_nuke_v1157_done','sw_nuke_v1158_done','sw_nuke_v1159_done','sw_nuke_v1160_done','sw_nuke_v1161_done','sw_nuke_v1162_done','sw_nuke_v1163_done','sw_nuke_v1164_done','sw_nuke_v1165_done','sw_nuke_v1166_done','sw_nuke_v1167_done','sw_nuke_v1168_done','sw_nuke_v1169_done','sw_nuke_v1170_done','sw_nuke_v1171_done','sw_nuke_v1172_done','sw_nuke_v1173_done','sw_nuke_v1174_done','sw_nuke_v1175_done','sw_nuke_v1176_done','sw_nuke_v1177_done','sw_nuke_v1178_done','sw_nuke_v1179_done','sw_nuke_v1180_done','sw_nuke_v1181_done','sw_nuke_v1182_done','sw_nuke_v1183_done','sw_nuke_v1184_done','sw_nuke_v1185_done','sw_nuke_v1186_done','sw_nuke_v1187_done','sw_nuke_v1188_done','sw_nuke_v1189_done','sw_nuke_v1190_done','sw_nuke_v1191_done','sw_nuke_v1192_done','sw_nuke_v1193_done','sw_nuke_v1194_done','sw_nuke_v1195_done','sw_nuke_v1196_done'].forEach(function(k){
             try { localStorage.removeItem(k); } catch(e){}
         });
         // Unregister all SWs and delete all caches, then reload SAME url (no query param)
@@ -76764,6 +77217,7 @@ tr:last-child td{border-bottom:0}
                         <div style="font-size:2rem;margin-bottom:6px;">📋</div>
                         <div style="font-size:1rem;font-weight:bold;color:#f8fafc;">Set Up Your TPDES Permit</div>
                         <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">3 steps — takes under 2 minutes</div>
+                        <button type="button" onclick="showPermitTab('setup', document.querySelectorAll('.permit-tab')[1])" style="margin-top:12px;padding:10px 16px;border-radius:10px;border:1px solid #10b981;background:rgba(16,185,129,.15);color:#6ee7b7;font-weight:800;font-size:.85rem;cursor:pointer;">📄 Or read it from a photo or PDF of your permit</button>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:20px;">
                         <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
@@ -76815,6 +77269,7 @@ tr:last-child td{border-bottom:0}
 
             <!-- PERMIT SETUP TAB -->
             <div id="permitSetup" style="display:none;">
+                <div id="pmr_root"></div>
                 <div style="background:#1e293b;border-radius:10px;padding:16px;margin-bottom:12px;">
                     <div style="font-size:0.85rem;font-weight:bold;color:#f59e0b;margin-bottom:12px;">⚙️ Permit Profile</div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
@@ -76938,6 +77393,7 @@ tr:last-child td{border-bottom:0}
 
                 <!-- LEFT: wizard picker -->
                 <div id="wizardGridPanel">
+                <button type="button" class="pmr-entry" onclick="switchModule('permit', null); setTimeout(function(){ showPermitTab('setup', document.querySelectorAll('.permit-tab')[1]); }, 60);"><span>📋</span><b>Permit</b><em>Read your permit · limits · what the plant should run at</em><i>→</i></button>
                 <div id="wzxTop"></div>
 
                 <!-- WZ1: Category filter tabs -->
@@ -85738,7 +86194,7 @@ window.WDD_E5 = {
 /* v11.79 — What's New, enhanced: catch-up, search, filters, dated timeline, short cards (wnx-) */
 (function () {
     if (typeof WN_ENTRIES === 'undefined') return;
-    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29", "v11.83": "2026-12-02", "v11.84": "2026-12-02", "v11.85": "2026-12-03", "v11.86": "2026-12-03", "v11.87": "2026-12-07", "v11.88": "2026-12-08", "v11.89": "2026-12-08", "v11.90": "2026-12-08", "v11.91": "2026-12-22", "v11.92": "2026-12-23", "v11.93": "2026-12-24", "v11.94": "2026-12-27", "v11.95": "2026-12-27", "v11.96": "2026-12-27"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
+    var DATES = {"v11.78": "2026-11-21", "v11.77": "2026-11-20", "v11.76": "2026-11-20", "v11.75": "2026-11-20", "v11.74": "2026-11-20", "v11.73": "2026-11-20", "v11.72": "2026-11-19", "v11.71": "2026-11-19", "v11.70": "2026-11-18", "v11.69": "2026-11-16", "v11.68": "2026-11-15", "v11.67": "2026-11-15", "v11.66": "2026-11-15", "v11.65": "2026-11-14", "v11.64": "2026-11-14", "v11.63": "2026-11-12", "v11.62": "2026-11-12", "v11.61": "2026-11-12", "v11.60": "2026-11-11", "v11.59": "2026-11-11", "v11.58": "2026-11-11", "v11.57": "2026-11-11", "v11.56": "2026-11-11", "v11.55": "2026-11-11", "v11.54": "2026-11-11", "v11.53": "2026-11-11", "v11.52": "2026-11-11", "v11.51": "2026-11-10", "v11.50": "2026-11-10", "v11.49": "2026-11-10", "v11.48": "2026-11-10", "v11.47": "2026-11-10", "v11.46": "2026-11-10", "v11.45": "2026-11-10", "v11.44": "2026-11-08", "v11.43": "2026-11-08", "v11.41": "2026-11-08", "v11.39": "2026-11-08", "v11.38": "2026-11-08", "v11.37": "2026-11-08", "v11.36": "2026-11-08", "v11.35": "2026-11-07", "v11.34": "2026-11-07", "v11.33": "2026-11-07", "v11.32": "2026-11-07", "v11.31": "2026-11-07", "v11.30": "2026-11-01", "v11.29": "2026-11-01", "v11.28": "2026-10-30", "v11.27": "2026-10-24", "v11.24": "2026-10-23", "v11.23": "2026-10-21", "v11.22": "2026-10-19", "v11.21": "2026-10-15", "v11.20": "2026-10-14", "v11.19": "2026-10-14", "v11.17": "2026-10-14", "v11.16": "2026-10-12", "v11.15": "2026-09-26", "v11.14": "2026-09-17", "v11.13": "2026-09-13", "v11.12": "2026-09-13", "v11.11": "2026-09-13", "v11.09": "2026-09-12", "v11.08": "2026-09-10", "v11.07": "2026-09-08", "v11.06": "2026-09-06", "v11.05": "2026-09-05", "v11.04": "2026-09-01", "v11.03": "2026-08-17", "v11.02": "2026-08-15", "v11.00": "2026-08-08", "v10.98": "2026-08-03", "v10.97": "2026-08-02", "v10.96": "2026-08-02", "v10.95": "2026-08-02", "v10.94": "2026-08-02", "v10.92": "2026-07-26", "v10.91": "2026-07-14", "v10.90": "2026-07-12", "v10.89": "2026-07-12", "v10.86": "2026-07-12", "v10.85": "2026-07-12", "v10.84": "2026-07-12", "v10.83": "2026-07-12", "v10.82": "2026-07-07", "v10.80": "2026-07-07", "v10.78": "2026-07-02", "v10.76": "2026-07-01", "v10.75": "2026-06-30", "v10.73": "2026-06-28", "v10.72": "2026-06-28", "v10.71": "2026-06-28", "v10.69": "2026-06-28", "v10.68": "2026-06-28", "v10.65": "2026-06-28", "v10.64": "2026-06-27", "v10.63": "2026-06-27", "v10.62": "2026-06-26", "v10.61": "2026-06-26", "v10.60": "2026-06-25", "v10.59": "2026-06-24", "v10.58": "2026-06-23", "v10.57": "2026-06-23", "v10.56": "2026-06-22", "v10.54": "2026-06-22", "v10.53": "2026-06-22", "v10.52": "2026-06-21", "v10.51": "2026-06-21", "v10.50": "2026-06-21", "v10.49": "2026-06-20", "v10.48": "2026-06-20", "v10.47": "2026-06-20", "v10.46": "2026-06-19", "v10.45": "2026-06-19", "v10.43": "2026-06-18", "v10.41": "2026-06-17", "v10.40": "2026-06-16", "v10.39": "2026-06-16", "v10.38": "2026-06-15", "v10.37": "2026-06-15", "v10.36": "2026-06-15", "v10.35": "2026-06-14", "v10.10.32": "2026-06-14", "v10.10.30": "2026-06-10", "v10.10.29": "2026-06-09", "v10.10.27": "2026-06-08", "v10.10.26": "2026-06-08", "v10.10.22": "2026-06-02", "v10.10.21": "2026-06-01", "v10.10.16": "2026-06-01", "v10.10.15": "2026-05-31", "v10.10.14": "2026-05-31", "v10.10.13": "2026-05-31", "v10.10.12": "2026-05-28", "v10.10.11": "2026-05-28", "v10.10.10": "2026-05-28", "v10.10.7": "2026-05-27", "v10.10.6": "2026-05-27", "v10.10.5": "2026-05-26", "v10.10.4": "2026-05-25", "v10.10.3": "2026-05-13", "v10.10.2": "2026-05-12", "v10.9.1": "2026-05-09", "v10.9.0": "2026-05-09", "v10.8.0": "2026-05-06", "v10.7.0.1": "2026-05-02", "v10.7.0": "2026-05-01", "v10.6.2.4": "2026-05-01", "v10.6.0.2": "2026-05-01", "v10.5.0.2": "2026-04-30", "v10.4.8.2": "2026-04-30", "v10.4.8": "2026-04-29", "v10.4.7.4": "2026-04-29", "v10.4.7.2": "2026-04-29", "v10.4.7": "2026-04-29", "v10.4.6": "2026-04-28", "v10.4.4": "2026-04-27", "v10.4.3": "2026-04-27", "v10.4.2": "2026-04-27", "v10.4.1": "2026-04-27", "v10.4.0": "2026-04-26", "v10.3.0": "2026-04-24", "v10.2.4": "2026-04-24", "v10.2.3": "2026-04-24", "v9.75": "2026-04-16", "v9.74": "2026-04-15", "v9.73": "2026-04-15", "v9.69": "2026-03-22", "v9.68": "2026-03-22", "v9.67": "2026-03-22", "v9.66": "2026-03-22", "v9.63": "2026-03-21", "v9.62": "2026-03-20", "v11.79": "2026-11-22", "v11.80": "2026-11-25", "v11.81": "2026-11-27", "v11.82": "2026-11-29", "v11.83": "2026-12-02", "v11.84": "2026-12-02", "v11.85": "2026-12-03", "v11.86": "2026-12-03", "v11.87": "2026-12-07", "v11.88": "2026-12-08", "v11.89": "2026-12-08", "v11.90": "2026-12-08", "v11.91": "2026-12-22", "v11.92": "2026-12-23", "v11.93": "2026-12-24", "v11.94": "2026-12-27", "v11.95": "2026-12-27", "v11.96": "2026-12-27", "v11.97": "2026-12-28"};   // version → day it was pushed, from the GitHub history (older ones without a record show no date)
     var PAGE = 25, S = { q: '', f: 'all', n: PAGE, open: {} };
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function versions() { var seen = {}, o = []; WN_ENTRIES.forEach(function (e) { if (!seen[e.ver]) { seen[e.ver] = 1; o.push(e.ver); } }); return o; }
